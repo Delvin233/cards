@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bvvpbyfsrp8nl"]
+
+[ext_resource type="Texture2D" uid="uid://88tk0472v5f0" path="res://assets/cardz/back/card_back_black.png" id="1_sdhao"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
+size = Vector2(124, 180)
+
+[node name="deck" type="Node2D" unique_id=782900958]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=19127903]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_sdhao")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=63322525]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1031081072]
+shape = SubResource("RectangleShape2D_sugp2")

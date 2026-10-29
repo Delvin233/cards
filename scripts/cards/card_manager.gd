@@ -26,17 +26,17 @@ func _process(_delta: float) -> void:
 			)
 	pass
 
-func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index ==  MOUSE_BUTTON_LEFT:
-		if event.is_pressed():
-			# print("clicked")
-			var card = raycast_check_for_card()
-			if card:
-				# card_being_dragged = card
-				start_drag(card)
-		else:
-			if card_being_dragged:
-				end_drag()
+# func _input(event: InputEvent) -> void:
+# 	if event is InputEventMouseButton and event.button_index ==  MOUSE_BUTTON_LEFT:
+# 		if event.is_pressed():
+# 			# print("clicked")
+# 			var card = raycast_check_for_card()
+# 			if card:
+# 				# card_being_dragged = card
+# 				start_drag(card)
+# 		else:
+# 			if card_being_dragged:
+# 				end_drag()
 				# print("released")
 
 func raycast_check_for_card():

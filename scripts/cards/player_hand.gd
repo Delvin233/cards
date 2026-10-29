@@ -10,7 +10,7 @@ var card_scene = preload("res://scenes/card.tscn")
 var player_hand: Array = []
 var center_screen_x: float
 
-
+# TODO: Do well to remove the debug print statements
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	center_screen_x = get_viewport().size.x / 2
@@ -20,7 +20,7 @@ func _ready() -> void:
 		card_manager.add_child(new_card)
 		# name the card so the debug can be readable instead of some random numbers
 		new_card.name = "card_" + str(i)
-		print(new_card.name)
+		# print(new_card.name)
 		add_card_to_hand(new_card)
 
 	pass # Replace with function body.
