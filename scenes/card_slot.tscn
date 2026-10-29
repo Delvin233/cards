@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c25aj5eh1yqqn"]
+
+[ext_resource type="Script" uid="uid://bqp8y2dd8p60t" path="res://scripts/cards/card_slot.gd" id="1_cypty"]
+[ext_resource type="Texture2D" uid="uid://dxm0y4ro7owhj" path="res://assets/cardz/back/card_back_teal.png" id="2_cypty"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mxh2e"]
+size = Vector2(15.5, 22.5)
+
+[node name="card_slot" type="Node2D" unique_id=1251990209]
+script = ExtResource("1_cypty")
+
+[node name="card_slot_image" type="Sprite2D" parent="." unique_id=1734361928]
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("2_cypty")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=153946643]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1996139584]
+scale = Vector2(9, 9)
+shape = SubResource("RectangleShape2D_mxh2e")

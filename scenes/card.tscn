@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dsq08oekopcyg"]
+
+[ext_resource type="Script" uid="uid://clsfjjdtn45rx" path="res://scripts/cards/card.gd" id="1_6u4wf"]
+[ext_resource type="Texture2D" uid="uid://wmh7evxxjv2l" path="res://assets/cardz/joker/joker_red.png" id="1_d81rb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtmrp"]
+size = Vector2(250, 360)
+
+[node name="card" type="Node2D" unique_id=133958852]
+scale = Vector2(0.25, 0.25)
+script = ExtResource("1_6u4wf")
+
+[node name="joker_red" type="Sprite2D" parent="." unique_id=450136098]
+texture = ExtResource("1_d81rb")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1325868396]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2029395457]
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_gtmrp")
