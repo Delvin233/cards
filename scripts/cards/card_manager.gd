@@ -1,5 +1,7 @@
 extends Node2D
 
+@onready var player_hand: Node2D = $"../player_hand"
+
 const CARD_COLLISION_MASK: int = 1
 const CARD_COLLISION_MASK_SLOT: int = 2
 
@@ -64,7 +66,6 @@ func raycast_check_for_card_slot():
 		# return result[0].collider.get_parent()
 		return result[0].collider.get_parent()
 	return null
-	pass
 
 # Handling hovers
 func connect_card_signals(card):
@@ -110,9 +111,12 @@ func end_drag():
 	# check for a card slot
 	var card_slot_found = raycast_check_for_card_slot()
 	if card_slot_found and not card_slot_found.card_in_slot:
+		player_hand.remove_card_from_hand(card_being_dragged)
 		card_being_dragged.position = card_slot_found.position
 		card_being_dragged.get_node("Area2D/CollisionShape2D").disabled = true
 		card_slot_found.card_in_slot = true
+	else:
+		player_hand.add_card_to_hand(card_being_dragged)
 	card_being_dragged = null
 	pass
 

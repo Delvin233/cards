@@ -3,6 +3,8 @@ extends Node2D
 signal Hovered
 signal HoveredOff
 
+var position_in_hand
+
 @onready var card: Node2D = $"."
 @onready var area_2d: Area2D = $Area2D
 
