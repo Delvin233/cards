@@ -1,9 +1,11 @@
 extends Node2D
 
 @onready var player_hand: Node2D = $"../player_hand"
+@onready var input_manager: Node2D = $"../input_manager"
 
 const CARD_COLLISION_MASK: int = 1
 const CARD_COLLISION_MASK_SLOT: int = 2
+const DEFAULT_CARD_MOVEMENT_SPEED: float = 0.1
 
 var card_being_dragged
 var screen_size: Vector2
@@ -12,6 +14,7 @@ var is_hovering_over_card: bool
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
+	input_manager.connect("LeftMouseReleased", on_left_mouse_button_released)
 	pass # Replace with function body.
 
 
@@ -116,7 +119,7 @@ func end_drag():
 		card_being_dragged.get_node("Area2D/CollisionShape2D").disabled = true
 		card_slot_found.card_in_slot = true
 	else:
-		player_hand.add_card_to_hand(card_being_dragged)
+		player_hand.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVEMENT_SPEED)
 	card_being_dragged = null
 	pass
 
@@ -132,3 +135,8 @@ func get_card_with_highest_z_index(cards):
 			highest_z_card = current_card
 			highest_z_index = current_card.z_index
 	return highest_z_card
+
+func on_left_mouse_button_released() -> void:
+	if card_being_dragged:
+		end_drag()
+	pass

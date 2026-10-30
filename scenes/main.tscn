@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://dfc0gl2gevxj0" path="res://scripts/cards/player_hand.gd" id="3_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://c25aj5eh1yqqn" path="res://scenes/card_slot.tscn" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://bvvpbyfsrp8nl" path="res://scenes/deck.tscn" id="4_jyhfs"]
-[ext_resource type="Script" uid="uid://bmg0u4irk654g" path="res://scripts/cards/player_deck.gd" id="5_tbgi4"]
 [ext_resource type="Script" uid="uid://csbnp00lemssd" path="res://scripts/cards/input_manager.gd" id="6_tefeu"]
 
 [node name="main" type="Node2D" unique_id=1927432130]
@@ -23,7 +22,6 @@ script = ExtResource("3_jyhfs")
 
 [node name="deck" parent="." unique_id=782900958 instance=ExtResource("4_jyhfs")]
 position = Vector2(150, 890)
-script = ExtResource("5_tbgi4")
 
 [node name="input_manager" type="Node2D" parent="." unique_id=1980019596]
 script = ExtResource("6_tefeu")

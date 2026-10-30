@@ -1,12 +1,22 @@
 extends Node2D
 
+signal LeftMouseClicked
+signal LeftMouseReleased
+
+@onready var card_manager: Node2D = $"../card_manager"
+@onready var deck: Node2D = $"../deck"
+
+const CARD_COLLISION_MASK: int = 1
+const CARD_COLLISION_MASK_DECK: int = 4 # its 4 because in when you print the mask at 3
+# like its said in the inspector, you'd get an output of 4
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index ==  MOUSE_BUTTON_LEFT:
 		if event.is_pressed():
+			emit_signal("LeftMouseClicked")
 			raycast_at_cursor()
 		else:
-			pass
+			emit_signal("LeftMouseReleased")
 
 func raycast_at_cursor() -> void:
 	var space_state = get_world_2d().direct_space_state
@@ -17,5 +27,14 @@ func raycast_at_cursor() -> void:
 	var result = space_state.intersect_point(parameters)
 	if result.size() > 0:
 		var result_collision_mask = result[0].collider.collision_mask
+		if result_collision_mask == CARD_COLLISION_MASK:
+			# card click
+			var card_found = result[0].collider.get_parent()
+			if card_found:
+				card_manager.start_drag(card_found)
+		elif result_collision_mask == CARD_COLLISION_MASK_DECK:
+				# deck clicked
+				deck.draw_card()
+
 		pass
 	pass

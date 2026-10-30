@@ -7,6 +7,7 @@
 size = Vector2(250, 360)
 
 [node name="card" type="Node2D" unique_id=133958852]
+position = Vector2(150, 890)
 scale = Vector2(0.25, 0.25)
 script = ExtResource("1_6u4wf")
 
@@ -18,3 +19,31 @@ texture = ExtResource("1_d81rb")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2029395457]
 scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_gtmrp")
+
+[node name="attack" type="RichTextLabel" parent="." unique_id=175436975]
+modulate = Color(0, 0, 0.55, 1)
+offset_left = -244.0
+offset_top = 152.0
+offset_right = -204.0
+offset_bottom = 197.0
+scale = Vector2(4, 4)
+theme_override_font_sizes/normal_font_size = 32
+text = "0"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="health" type="RichTextLabel" parent="." unique_id=1107420508]
+modulate = Color(0, 0, 0.55, 1)
+offset_left = 84.0
+offset_top = -352.0
+offset_right = 124.0
+offset_bottom = -307.0
+scale = Vector2(4, 4)
+theme_override_font_sizes/normal_font_size = 32
+text = "0"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
