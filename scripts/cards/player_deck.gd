@@ -6,18 +6,24 @@ extends Node2D
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var rich_text_label: RichTextLabel = $RichTextLabel
 
+const CARDS_DATABASE = preload("res://scripts/cards/cards_database.gd")
 const DRAW_SPEED = 0.4
 
 var card_scene = preload("res://scenes/card.tscn")
 # this is practically the cards or number of cards we want to instantiate
-var player_deck: Array = ["Joker-Red", "Joker-Black", "Ace-Spade", "Ace-Heart",]
+# we'd also look at the cards database for the name and fill in the stats
+var player_deck: Array = ["joker_red", "joker_black", "spades_A", "hearts_A",]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	rich_text_label.text = str(player_deck.size())
+
+	# shuffle the deck obviously :)
+	player_deck.shuffle()
 	pass # Replace with function body.
 
 func draw_card():
+
 	var card_drawn = player_deck[0]
 	player_deck.erase(card_drawn)
 
@@ -27,7 +33,36 @@ func draw_card():
 		rich_text_label.visible = false
 
 	rich_text_label.text = str(player_deck.size())
+
 	var new_card = card_scene.instantiate()
+
+	# id create an array of paths and loop through it
+	# and check if the file exists
+	# i could do what i have below or i strip the first name: card_drawn.split("_")[0],
+	# of the card_drawn since
+	# it has the name of the folder, include it in the path and just do the filecheck
+	# on a single line of res://... lol
+	var possible_paths = [
+		"res://assets/cardz/joker/" + card_drawn + ".png",
+		"res://assets/cardz/spades/" + card_drawn + ".png",
+		"res://assets/cardz/hearts/" + card_drawn + ".png",
+		"res://assets/cardz/club/" + card_drawn + ".png",
+		"res://assets/cardz/diamond/" + card_drawn + ".png",
+		]
+	var final_path = ""
+	for path in possible_paths:
+		if FileAccess.file_exists(path):
+			final_path = path
+			break
+
+	if final_path != "":
+		new_card.get_node("card_image").texture = load(final_path)
+	else:
+		print("file doesnt exist")
+
+	new_card.get_node("attack").text =str(CARDS_DATABASE.CARDS[card_drawn][0])
+	new_card.get_node("health").text =str(CARDS_DATABASE.CARDS[card_drawn][1])
+
 	card_manager.add_child(new_card)
 	# name the card so the debug can be readable instead of some random numbers
 	#new_card.name = "card_" + str(i)
