@@ -7,6 +7,9 @@ const CARDS = {
 	"joker_black" = [2, 4],
 	"spades_A" = [4, 8],
 	"hearts_A" = [5, 10],
+
+	"diamonds_A" = [5, 10],
+	"clubs_A" = [5, 10],
 	}
 
 # TODO: try to use a Resource later

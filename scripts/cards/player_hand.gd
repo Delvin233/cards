@@ -2,7 +2,7 @@ extends Node2D
 
 @onready var card_manager: Node2D = $"../card_manager"
 
-const CARD_WIDTH: int = 200
+const CARD_WIDTH: int = 100
 const HAND_Y_POSITION: int = 890
 const DEFAULT_CARD_MOVEMENT_SPEED: float = 0.2
 
@@ -37,10 +37,10 @@ func update_hand_positions(speed: float):
 	pass
 
 func calc_card_position(index) -> float:
-	var total_width = (player_hand.size() - 1) * CARD_WIDTH
-	var x_offset = center_screen_x + (index * CARD_WIDTH)
+	var x_offset = (player_hand.size() - 1) * CARD_WIDTH
+	var total_width = center_screen_x + (index * CARD_WIDTH) - x_offset/2
 
-	return x_offset
+	return total_width
 
 func animate_card_position(card, new_position, speed: float):
 	var tween = get_tree().create_tween()

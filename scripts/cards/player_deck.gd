@@ -68,4 +68,5 @@ func draw_card():
 	#new_card.name = "card_" + str(i)
 	#print(new_card.name)
 	player_hand.add_card_to_hand(new_card, DRAW_SPEED)
+	new_card.get_node("AnimationPlayer").play("card_flip")
 	pass

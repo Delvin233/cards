@@ -7,6 +7,7 @@
 size = Vector2(15.5, 22.5)
 
 [node name="card_slot" type="Node2D" unique_id=1251990209]
+scale = Vector2(0.65, 0.65)
 script = ExtResource("1_cypty")
 
 [node name="card_slot_image" type="Sprite2D" parent="." unique_id=1734361928]

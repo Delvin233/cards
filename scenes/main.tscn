@@ -11,12 +11,6 @@
 [node name="card_manager" type="Node2D" parent="." unique_id=1198710014]
 script = ExtResource("1_0wfyh")
 
-[node name="card_slot" parent="." unique_id=1251990209 instance=ExtResource("3_sugp2")]
-position = Vector2(332, 247)
-
-[node name="card_slot2" parent="." unique_id=290802392 instance=ExtResource("3_sugp2")]
-position = Vector2(660, 247)
-
 [node name="player_hand" type="Node2D" parent="." unique_id=1405691583]
 script = ExtResource("3_jyhfs")
 
@@ -25,3 +19,45 @@ position = Vector2(150, 890)
 
 [node name="input_manager" type="Node2D" parent="." unique_id=1980019596]
 script = ExtResource("6_tefeu")
+
+[node name="player_slots" type="Node" parent="." unique_id=772267921]
+
+[node name="legend_slots" type="Node" parent="player_slots" unique_id=1870807680]
+
+[node name="card_slot" parent="player_slots/legend_slots" unique_id=1251990209 instance=ExtResource("3_sugp2")]
+position = Vector2(960, 540)
+
+[node name="card_slot4" parent="player_slots/legend_slots" unique_id=1639865579 instance=ExtResource("3_sugp2")]
+position = Vector2(1060, 540)
+
+[node name="card_slot5" parent="player_slots/legend_slots" unique_id=1232160976 instance=ExtResource("3_sugp2")]
+position = Vector2(1160, 540)
+
+[node name="card_slot2" parent="player_slots/legend_slots" unique_id=449733050 instance=ExtResource("3_sugp2")]
+position = Vector2(860, 540)
+
+[node name="card_slot3" parent="player_slots/legend_slots" unique_id=350717014 instance=ExtResource("3_sugp2")]
+position = Vector2(760, 540)
+
+[node name="magic_slots" type="Node" parent="player_slots" unique_id=382940040]
+
+[node name="card_slot6" parent="player_slots" unique_id=1277851529 instance=ExtResource("3_sugp2")]
+position = Vector2(960, 388)
+
+[node name="card_slot7" parent="player_slots" unique_id=516618999 instance=ExtResource("3_sugp2")]
+position = Vector2(1060, 388)
+
+[node name="card_slot8" parent="player_slots" unique_id=1389241716 instance=ExtResource("3_sugp2")]
+position = Vector2(1160, 388)
+
+[node name="card_slot9" parent="player_slots" unique_id=1056602320 instance=ExtResource("3_sugp2")]
+position = Vector2(860, 388)
+
+[node name="card_slot10" parent="player_slots" unique_id=1371685381 instance=ExtResource("3_sugp2")]
+position = Vector2(760, 388)
+
+[node name="opponent_slots" type="Node" parent="." unique_id=156815076]
+
+[node name="legend_slots" type="Node" parent="opponent_slots" unique_id=1261004438]
+
+[node name="magic_slots" type="Node" parent="opponent_slots" unique_id=505546412]
