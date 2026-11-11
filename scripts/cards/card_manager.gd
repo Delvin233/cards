@@ -6,10 +6,14 @@ extends Node2D
 const CARD_COLLISION_MASK: int = 1
 const CARD_COLLISION_MASK_SLOT: int = 2
 const DEFAULT_CARD_MOVEMENT_SPEED: float = 0.1
+const CARD_SCALE_BIGGER:float = 0.28
+const CARD_SCALE_SMALLER: float = 0.25
+const CARD_SCALE_IN_SLOT: float = 0.18
 
-var card_being_dragged
+var card_being_dragged: Node2D
 var screen_size: Vector2
 var is_hovering_over_card: bool
+var played_legend_card_this_turn: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -81,8 +85,8 @@ func on_hovered_over_card(card):
 		highlight_card(card, true)
 	pass
 
-func on_hovered_off_card(card):
-	if !card_being_dragged:
+func on_hovered_off_card(card: Node2D):
+	if !card.slot_where_card_is and !card_being_dragged:
 		highlight_card(card, false)
 
 		var new_card_hovered = raycast_check_for_card()
@@ -96,10 +100,10 @@ func on_hovered_off_card(card):
 
 func highlight_card(card, hovered: bool) -> void:
 	if hovered == true:
-		card.scale = Vector2(0.28, 0.28)
+		card.scale = Vector2(CARD_SCALE_BIGGER, CARD_SCALE_BIGGER)
 		card.z_index = 2
 	else:
-		card.scale = Vector2(0.25, 0.25)
+		card.scale = Vector2(CARD_SCALE_SMALLER, CARD_SCALE_SMALLER)
 		card.z_index = 1
 	pass
 
@@ -114,12 +118,23 @@ func end_drag():
 	# check for a card slot
 	var card_slot_found = raycast_check_for_card_slot()
 	if card_slot_found and not card_slot_found.card_in_slot:
-		player_hand.remove_card_from_hand(card_being_dragged)
-		card_being_dragged.position = card_slot_found.position
-		card_being_dragged.get_node("Area2D/CollisionShape2D").disabled = true
-		card_slot_found.card_in_slot = true
-	else:
-		player_hand.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVEMENT_SPEED)
+		# check the type of the card
+		if card_being_dragged.card_type == card_slot_found.card_slot_type:
+			if !played_legend_card_this_turn:
+				card_being_dragged.scale = Vector2(CARD_SCALE_IN_SLOT, CARD_SCALE_IN_SLOT)
+				card_being_dragged.slot_where_card_is = card_slot_found
+				card_being_dragged.z_index = -1
+				is_hovering_over_card = false
+
+				player_hand.remove_card_from_hand(card_being_dragged)
+				card_being_dragged.position = card_slot_found.position
+				card_being_dragged.get_node("Area2D/CollisionShape2D").disabled = true
+				card_slot_found.card_in_slot = true
+				card_being_dragged = null
+
+				played_legend_card_this_turn = true
+				return
+	player_hand.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVEMENT_SPEED)
 	card_being_dragged = null
 	pass
 

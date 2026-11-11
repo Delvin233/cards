@@ -4,7 +4,7 @@ signal LeftMouseClicked
 signal LeftMouseReleased
 
 @onready var card_manager: Node2D = $"../card_manager"
-@onready var deck: Node2D = $"../deck"
+@onready var deck: Node2D = $"../player_deck"
 
 const CARD_COLLISION_MASK: int = 1
 const CARD_COLLISION_MASK_DECK: int = 4 # its 4 because in when you print the mask at 3

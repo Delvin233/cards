@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c0som0pmgg64w"]
+
+[ext_resource type="Script" uid="uid://bqp8y2dd8p60t" path="res://scripts/cards/card_slot.gd" id="1_xclqi"]
+[ext_resource type="Texture2D" uid="uid://cjspebb6qnbut" path="res://assets/cardz/back/card_back_red.png" id="2_xclqi"]
+
+[node name="opponent_card_slot" type="Node2D" unique_id=1251990209]
+z_index = -3
+scale = Vector2(0.65, 0.65)
+script = ExtResource("1_xclqi")
+
+[node name="card_slot_image" type="Sprite2D" parent="." unique_id=1734361928]
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("2_xclqi")

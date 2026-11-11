@@ -8,11 +8,14 @@ extends Node2D
 
 const CARDS_DATABASE = preload("res://scripts/cards/cards_database.gd")
 const DRAW_SPEED = 0.4
+const STARTING_HAND_SIZE: int = 5
 
 var card_scene = preload("res://scenes/card.tscn")
 # this is practically the cards or number of cards we want to instantiate
 # we'd also look at the cards database for the name and fill in the stats
-var player_deck: Array = ["joker_red", "joker_black", "spades_A", "hearts_A",]
+var player_deck: Array = ["joker_red", "joker_black", "spades_A",
+	"hearts_A","joker_black", "spades_A", "hearts_A",]
+var drawn_card_this_turn: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -20,9 +23,18 @@ func _ready() -> void:
 
 	# shuffle the deck obviously :)
 	player_deck.shuffle()
+
+	for i in range(STARTING_HAND_SIZE):
+		draw_card()
+		drawn_card_this_turn = false
+	drawn_card_this_turn = true
 	pass # Replace with function body.
 
 func draw_card():
+	if drawn_card_this_turn == true:
+		return
+
+	drawn_card_this_turn = true
 
 	var card_drawn = player_deck[0]
 	player_deck.erase(card_drawn)
@@ -60,8 +72,10 @@ func draw_card():
 	else:
 		print("file doesnt exist")
 
-	new_card.get_node("attack").text =str(CARDS_DATABASE.CARDS[card_drawn][0])
-	new_card.get_node("health").text =str(CARDS_DATABASE.CARDS[card_drawn][1])
+	new_card.get_node("attack").text = str(CARDS_DATABASE.CARDS[card_drawn][0])
+	new_card.get_node("health").text = str(CARDS_DATABASE.CARDS[card_drawn][1])
+
+	new_card.card_type = CARDS_DATABASE.CARDS[card_drawn][2]
 
 	card_manager.add_child(new_card)
 	# name the card so the debug can be readable instead of some random numbers

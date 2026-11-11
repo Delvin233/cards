@@ -4,6 +4,10 @@ signal Hovered
 signal HoveredOff
 
 var position_in_hand
+var slot_where_card_is: Node2D
+var attack
+var health
+var card_type
 
 @onready var card: Node2D = $"."
 @onready var area_2d: Area2D = $Area2D
