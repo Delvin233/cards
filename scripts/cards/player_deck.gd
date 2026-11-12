@@ -31,7 +31,7 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 func draw_card():
-	if drawn_card_this_turn == true:
+	if drawn_card_this_turn:
 		return
 
 	drawn_card_this_turn = true
@@ -72,8 +72,13 @@ func draw_card():
 	else:
 		print("file doesnt exist")
 
-	new_card.get_node("attack").text = str(CARDS_DATABASE.CARDS[card_drawn][0])
-	new_card.get_node("health").text = str(CARDS_DATABASE.CARDS[card_drawn][1])
+	new_card.attack =  CARDS_DATABASE.CARDS[card_drawn][0]
+	new_card.health =  CARDS_DATABASE.CARDS[card_drawn][1]
+	new_card.card_type = CARDS_DATABASE.CARDS[card_drawn][2]
+	# new_card.magic_label = CARDS_DATABASE.CARDS[card_drawn][2]
+
+	new_card.get_node("attack").text = str(new_card.attack)
+	new_card.get_node("health").text = str(new_card.health)
 
 	new_card.card_type = CARDS_DATABASE.CARDS[card_drawn][2]
 
@@ -83,4 +88,8 @@ func draw_card():
 	#print(new_card.name)
 	player_hand.add_card_to_hand(new_card, DRAW_SPEED)
 	new_card.get_node("AnimationPlayer").play("card_flip")
+	pass
+
+func reset_draw() -> void:
+	drawn_card_this_turn = false
 	pass

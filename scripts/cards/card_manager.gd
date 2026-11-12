@@ -132,6 +132,7 @@ func end_drag():
 				card_slot_found.card_in_slot = true
 				card_being_dragged = null
 
+				# setting it back to true so we indeed can play one one legend per turn
 				played_legend_card_this_turn = true
 				return
 	player_hand.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVEMENT_SPEED)
@@ -154,4 +155,8 @@ func get_card_with_highest_z_index(cards):
 func on_left_mouse_button_released() -> void:
 	if card_being_dragged:
 		end_drag()
+	pass
+
+func reset_legend_card_played() -> void:
+	played_legend_card_this_turn = false
 	pass
