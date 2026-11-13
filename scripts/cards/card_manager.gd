@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var player_hand: Node2D = $"../player_hand"
 @onready var input_manager: Node2D = $"../input_manager"
+@onready var battle_manager: Node = $"../battle_manager"
 
 const CARD_COLLISION_MASK: int = 1
 const CARD_COLLISION_MASK_SLOT: int = 2
@@ -130,6 +131,8 @@ func end_drag():
 				card_being_dragged.position = card_slot_found.position
 				card_being_dragged.get_node("Area2D/CollisionShape2D").disabled = true
 				card_slot_found.card_in_slot = true
+
+				battle_manager.player_cards_on_battlefield.append(card_being_dragged)
 				card_being_dragged = null
 
 				# setting it back to true so we indeed can play one one legend per turn

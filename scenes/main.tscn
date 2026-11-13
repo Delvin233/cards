@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://d243vs4k6w74k" path="res://scripts/cards/magic_slot.gd" id="8_85g3d"]
 [ext_resource type="PackedScene" uid="uid://c0som0pmgg64w" path="res://scenes/opponent_card_slot.tscn" id="9_85g3d"]
 [ext_resource type="Script" uid="uid://dphakdayvy0xm" path="res://scripts/cards/battle_manager.gd" id="10_choun"]
+[ext_resource type="Texture2D" uid="uid://bgj1o5d58h3th" path="res://assets/cardz/back/card_back_blue.png" id="13_trceg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tipki"]
 size = Vector2(124, 180)
@@ -175,3 +176,37 @@ offset_bottom = 642.0
 text = "end_turn"
 
 [node name="battle_timer" type="Timer" parent="." unique_id=726059879]
+
+[node name="player_health_node" type="RichTextLabel" parent="." unique_id=1954978169]
+offset_left = 498.0
+offset_top = 714.0
+offset_right = 677.0
+offset_bottom = 783.0
+theme_override_font_sizes/normal_font_size = 32
+text = "health_val "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="opponent_health_node" type="RichTextLabel" parent="." unique_id=1217681867]
+offset_left = 1276.0
+offset_top = 123.0
+offset_right = 1455.0
+offset_bottom = 192.0
+theme_override_font_sizes/normal_font_size = 32
+text = "health_val "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player_discard_pile" type="Node2D" parent="." unique_id=1903211300]
+position = Vector2(1329, 638)
+scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Player_discard_pile" unique_id=77403991]
+texture = ExtResource("13_trceg")
+
+[node name="Opponent_discard_pile" type="Node2D" parent="." unique_id=1776949914]
+position = Vector2(618, 281)
+scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Opponent_discard_pile" unique_id=2107386786]
+texture = ExtResource("13_trceg")

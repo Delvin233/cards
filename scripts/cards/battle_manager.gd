@@ -7,10 +7,23 @@ extends Node
 @onready var battle_timer: Timer = $"../battle_timer"
 @onready var player_hand_node: Node2D = $"../player_hand"
 @onready var opponent_hand_node: Node2D = $"../opponent_hand"
+@onready var player_health_node: RichTextLabel = $"../player_health_node"
+@onready var opponent_health_node: RichTextLabel = $"../opponent_health_node"
+@onready var player_discard_pile: Node2D = $"../Player_discard_pile"
+@onready var opponent_discard_pile: Node2D = $"../Opponent_discard_pile"
 
-var empty_opponent_legend_card_slots: Array = []
 const CARD_SCALE_IN_SLOT: float = 0.18
 const CARD_MOVE_SPEED: float = 0.2
+const Z_INDEX_BEFORE_ATTACKING:int = 5
+const Z_INDEX_AFTER_ATTACKING:int = 0
+const STARTING_HEALTH: int = 10
+const BATTLE_POS_OFFSET:float = 25.0
+
+var empty_opponent_legend_card_slots: Array = []
+var opponent_cards_on_battle_field: Array = []
+var player_cards_on_battlefield: Array = []
+var player_health: int
+var opponent_health: int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -24,15 +37,26 @@ func _ready() -> void:
 	empty_opponent_legend_card_slots.append($"../opponent_slots/legend_slots/opponent_card_slot5",)
 	empty_opponent_legend_card_slots.append($"../opponent_slots/legend_slots/opponent_card_slot2",)
 	empty_opponent_legend_card_slots.append($"../opponent_slots/legend_slots/opponent_card_slot3")
+
+	player_health = STARTING_HEALTH
+	player_health_node.text = str(player_health)
+
+	opponent_health = STARTING_HEALTH
+	opponent_health_node.text = str(opponent_health)
 	pass # Replace with function body.
+
+func wait_a_bit(wait_time: float) -> void:
+	battle_timer.wait_time = wait_time
+	battle_timer.start()
+	await battle_timer.timeout
+	pass
 
 func opponent_turn() -> void:
 	end_turn_button.disabled = true
 	end_turn_button.visible = false
 
 	# wait 1 second
-	battle_timer.start()
-	await battle_timer.timeout
+	await wait_a_bit(1.0)
 
 	# when the deck gets empty
 	if opponent_deck_node.opponent_deck.size() != 0:
@@ -42,15 +66,26 @@ func opponent_turn() -> void:
 		await battle_timer.timeout
 
 	# end opponent's turn when the legnd cards slots are empty
-	# whats even the point of this lol
-	if empty_opponent_legend_card_slots.size() == 0:
-		end_opponent_turn()
-		return
+	# and attack and direct attack logic
+	if empty_opponent_legend_card_slots.size() != 0:
+		# playing the opponent card
+		# we'd await since we have a timer inside the function below... it has to finish
+		await playing_card_on_opponent_turn()
 
-	# playing the opponent card
-	# we'd await since we have a timer inside the function below... it has to finish
-	await playing_card_on_opponent_turn()
+	# try to attack
+	if opponent_cards_on_battle_field.size() != 0:
+		# we duplicate the variable so we dont touch the original one
+		# and do any gimmicks needed on the duplicate
+		var opponent_cards_on_battle_field_2 = opponent_cards_on_battle_field.duplicate()
+		for card in opponent_cards_on_battle_field_2:
+			if player_cards_on_battlefield.size() != 0:
+				var player_card_to_attack = player_cards_on_battlefield.pick_random()
+				await attack(card, player_card_to_attack, "opponent")
+			else:
+				await direct_attack(card, "opponent")
 
+
+	# direct attack
 	# reset player's draw limit, so he can draw another card
 	end_opponent_turn()
 
@@ -97,8 +132,131 @@ func playing_card_on_opponent_turn() -> void:
 	# remove the card from the hand
 	opponent_hand_node.remove_card_from_hand(highest_opponent_card_in_hand)
 
+	# the card has to know its in the slot
+	highest_opponent_card_in_hand.slot_where_card_is = random_empty_opponent_card_slot
+
+	# after removing it from the hand, we place it in the cards on the battlefield array
+	opponent_cards_on_battle_field.append(highest_opponent_card_in_hand)
+
 	battle_timer.start()
 	await battle_timer.timeout
+	pass
+
+func direct_attack(attacking_card: Node2D, attacker: String) -> void:
+	print("direct_attack")
+
+	var new_pos_y: int
+	if attacker == "opponent":
+		new_pos_y = 890
+	else:
+		new_pos_y = 0
+
+	attacking_card.z_index = Z_INDEX_BEFORE_ATTACKING
+
+	var new_pos: Vector2 = Vector2(attacking_card.position.x, new_pos_y)
+	# tweening to attack
+	var tween_position = get_tree().create_tween()
+	tween_position.tween_property(
+		attacking_card,
+		"position",
+		new_pos,
+		CARD_MOVE_SPEED
+		)
+	await wait_a_bit(0.5)
+
+	# dealing damage
+	if attacker == "opponent":
+		player_health = max(0, STARTING_HEALTH - attacking_card.attack)
+		player_health_node.text = str(player_health)
+	else:
+		opponent_health = max(0, STARTING_HEALTH - attacking_card.attack)
+		opponent_health_node.text = str(opponent_health)
+
+	# tweening after attack
+	var tween_position_2 = get_tree().create_tween()
+	tween_position_2.tween_property(
+		attacking_card,
+		"position",
+		attacking_card.slot_where_card_is.position,
+		CARD_MOVE_SPEED
+		)
+	attacking_card.z_index = Z_INDEX_AFTER_ATTACKING
+	await wait_a_bit(0.5)
+
+func attack(attacking_card: Node2D, defending_card: Node2D, attacker: String) -> void:
+	# print("attack")
+	attacking_card.z_index = 5
+	var new_pos: Vector2 = Vector2(
+		defending_card.position.x, defending_card.position.y + BATTLE_POS_OFFSET
+		)
+
+	# tweening to attack
+	var tween_position = get_tree().create_tween()
+	tween_position.tween_property(
+		attacking_card,
+		"position",
+		new_pos,
+		CARD_MOVE_SPEED
+		)
+	await wait_a_bit(0.5)
+
+	# tweening after attack
+	var tween_position_2 = get_tree().create_tween()
+	tween_position_2.tween_property(
+		attacking_card,
+		"position",
+		attacking_card.slot_where_card_is.position,
+		CARD_MOVE_SPEED
+		)
+
+	# dealing damage
+	defending_card.health = max(0, defending_card.health - attacking_card.attack)
+	defending_card.get_node("health").text = str(defending_card.health)
+
+	# you both lose health lol
+	attacking_card.health = max(0, attacking_card.health - defending_card.attack)
+	attacking_card.get_node("health").text = str(attacking_card.health)
+
+	await wait_a_bit(1.0)
+	attacking_card.z_index = 0
+
+	var card_was_destroyed: bool = false
+	# destroy the cards if their health is 0
+	if attacking_card.health == 0:
+		# print("death of a card :(")
+		destroy_card(attacking_card, attacker)
+		card_was_destroyed = true
+	if defending_card.health == 0:
+		# print("death of a card :(")
+		if attacker == "player":
+			destroy_card(defending_card, "opponent")
+		else:
+			destroy_card(defending_card, "player")
+
+		card_was_destroyed = true
+
+	if card_was_destroyed == true:
+		await wait_a_bit(1.0)
+	pass
+
+func destroy_card(card: Node2D, card_owner: String) -> void:
+	var new_pos:Vector2
+
+	if card_owner == "player":
+		new_pos = player_discard_pile.position
+	else:
+		new_pos = opponent_discard_pile.position
+
+	# animate the selected card to the position with tweens
+	var tween_position = get_tree().create_tween()
+	tween_position.tween_property(
+		card,
+		"position",
+		new_pos,
+		CARD_MOVE_SPEED
+		)
+	# move the card to the discard pile
+	# do logic for removing card from slots
 	pass
 
 func on_end_turn_button_pressed() -> void:

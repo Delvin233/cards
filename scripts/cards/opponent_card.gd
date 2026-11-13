@@ -4,3 +4,4 @@ var attack
 var health
 var card_type
 var position_in_hand
+var slot_where_card_is: Node2D
