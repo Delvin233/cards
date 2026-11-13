@@ -155,6 +155,15 @@ func get_card_with_highest_z_index(cards):
 			highest_z_index = current_card.z_index
 	return highest_z_card
 
+func card_clicked(card: Node2D) -> void:
+	if card.slot_where_card_is:
+		# check if opponent has a card, if not attack else direct attack
+
+		pass
+	else:
+		start_drag(card)
+	pass
+
 func on_left_mouse_button_released() -> void:
 	if card_being_dragged:
 		end_drag()

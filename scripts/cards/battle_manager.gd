@@ -244,8 +244,16 @@ func destroy_card(card: Node2D, card_owner: String) -> void:
 
 	if card_owner == "player":
 		new_pos = player_discard_pile.position
+		if card in player_cards_on_battlefield:
+			player_cards_on_battlefield.erase(card)
 	else:
 		new_pos = opponent_discard_pile.position
+
+	# making the slot where the card is false
+	# oh my days... the card, the slot where the card is and in the slot script,
+	# the bool to check if a card is in a slot
+	card.slot_where_card_is.card_in_slot = false
+	card.slot_where_card_is = null
 
 	# animate the selected card to the position with tweens
 	var tween_position = get_tree().create_tween()
