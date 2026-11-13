@@ -24,6 +24,8 @@ var opponent_cards_on_battle_field: Array = []
 var player_cards_on_battlefield: Array = []
 var player_health: int
 var opponent_health: int
+var player_cards_that_attacked_this_turn: Array = []
+var is_opponent_turn: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -99,7 +101,7 @@ func playing_card_on_opponent_turn() -> void:
 	# slot to play the card
 	var random_empty_opponent_card_slot: Node2D = empty_opponent_legend_card_slots.pick_random()
 	# DEBUG:
-	print(random_empty_opponent_card_slot.name)
+	# print(random_empty_opponent_card_slot.name)
 	# erase that slot from the array
 	# TODO: remember to place it back when the card is destroyed from is slot
 	empty_opponent_legend_card_slots.erase(random_empty_opponent_card_slot)
@@ -143,12 +145,13 @@ func playing_card_on_opponent_turn() -> void:
 	pass
 
 func direct_attack(attacking_card: Node2D, attacker: String) -> void:
-	print("direct_attack")
+	# print("direct_attack")
 
 	var new_pos_y: int
 	if attacker == "opponent":
 		new_pos_y = 890
 	else:
+		player_cards_that_attacked_this_turn.append(attacking_card)
 		new_pos_y = 0
 
 	attacking_card.z_index = Z_INDEX_BEFORE_ATTACKING
@@ -166,10 +169,10 @@ func direct_attack(attacking_card: Node2D, attacker: String) -> void:
 
 	# dealing damage
 	if attacker == "opponent":
-		player_health = max(0, STARTING_HEALTH - attacking_card.attack)
+		player_health = max(0, player_health - attacking_card.attack)
 		player_health_node.text = str(player_health)
 	else:
-		opponent_health = max(0, STARTING_HEALTH - attacking_card.attack)
+		opponent_health = max(0, opponent_health - attacking_card.attack)
 		opponent_health_node.text = str(opponent_health)
 
 	# tweening after attack
@@ -184,6 +187,9 @@ func direct_attack(attacking_card: Node2D, attacker: String) -> void:
 	await wait_a_bit(0.5)
 
 func attack(attacking_card: Node2D, defending_card: Node2D, attacker: String) -> void:
+	if attacker == "player":
+		player_cards_that_attacked_this_turn.append(attacking_card)
+
 	# print("attack")
 	attacking_card.z_index = 5
 	var new_pos: Vector2 = Vector2(
@@ -241,13 +247,18 @@ func attack(attacking_card: Node2D, defending_card: Node2D, attacker: String) ->
 
 func destroy_card(card: Node2D, card_owner: String) -> void:
 	var new_pos:Vector2
+	card.defeated = true
 
 	if card_owner == "player":
+		card.get_node("Area2D/CollisionShape2D").disabled = true
 		new_pos = player_discard_pile.position
 		if card in player_cards_on_battlefield:
 			player_cards_on_battlefield.erase(card)
+		card.slot_where_card_is.get_node("Area2D/CollisionShape2D").disabled = false
 	else:
 		new_pos = opponent_discard_pile.position
+		if card in opponent_cards_on_battle_field:
+			opponent_cards_on_battle_field.erase(card)
 
 	# making the slot where the card is false
 	# oh my days... the card, the slot where the card is and in the slot script,
@@ -268,6 +279,9 @@ func destroy_card(card: Node2D, card_owner: String) -> void:
 	pass
 
 func on_end_turn_button_pressed() -> void:
+	is_opponent_turn = true
+	card_manager.unselect_selected_legend()
+	player_cards_that_attacked_this_turn = []
 	opponent_turn()
 	pass
 
@@ -275,6 +289,7 @@ func end_opponent_turn() -> void:
 	player_deck.reset_draw()
 	card_manager.reset_legend_card_played()
 
+	is_opponent_turn = false
 	end_turn_button.disabled = false
 	end_turn_button.visible = true
 	pass

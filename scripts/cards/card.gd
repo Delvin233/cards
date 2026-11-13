@@ -8,6 +8,7 @@ var slot_where_card_is: Node2D
 var attack
 var health
 var card_type
+var defeated: bool = false
 
 @onready var card: Node2D = $"."
 @onready var area_2d: Area2D = $Area2D

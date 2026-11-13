@@ -209,6 +209,9 @@ _data = {
 &"card_flip": SubResource("Animation_ktuci")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_snj32"]
+size = Vector2(496, 728)
+
 [node name="card" type="Node2D" unique_id=133958852]
 position = Vector2(1770, 190)
 scale = Vector2(0.25, 0.25)
@@ -251,3 +254,8 @@ vertical_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=148765073]
 libraries/ = SubResource("AnimationLibrary_kg30u")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1453749018]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=183221454]
+shape = SubResource("RectangleShape2D_snj32")

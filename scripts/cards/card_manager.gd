@@ -15,6 +15,7 @@ var card_being_dragged: Node2D
 var screen_size: Vector2
 var is_hovering_over_card: bool
 var played_legend_card_this_turn: bool = false
+var selected_legend: Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -81,22 +82,26 @@ func connect_card_signals(card):
 	card.connect("HoveredOff", on_hovered_off_card)
 
 func on_hovered_over_card(card):
+	if card.slot_where_card_is:
+		return
+
 	if !is_hovering_over_card:
 		is_hovering_over_card = true
 		highlight_card(card, true)
 	pass
 
 func on_hovered_off_card(card: Node2D):
-	if !card.slot_where_card_is and !card_being_dragged:
-		highlight_card(card, false)
+	if !card.defeated:
+		if !card.slot_where_card_is and !card_being_dragged:
+			highlight_card(card, false)
 
-		var new_card_hovered = raycast_check_for_card()
+			var new_card_hovered = raycast_check_for_card()
 
-		# handling stacking
-		if new_card_hovered:
-			highlight_card(new_card_hovered, true)
-		else:
-			is_hovering_over_card = false
+			# handling stacking
+			if new_card_hovered:
+				highlight_card(new_card_hovered, true)
+			else:
+				is_hovering_over_card = false
 	pass
 
 func highlight_card(card, hovered: bool) -> void:
@@ -129,11 +134,11 @@ func end_drag():
 
 				player_hand.remove_card_from_hand(card_being_dragged)
 				card_being_dragged.position = card_slot_found.position
-				card_being_dragged.get_node("Area2D/CollisionShape2D").disabled = true
 				card_slot_found.card_in_slot = true
 
 				battle_manager.player_cards_on_battlefield.append(card_being_dragged)
 				card_being_dragged = null
+				card_slot_found.get_node("Area2D/CollisionShape2D").disabled = true
 
 				# setting it back to true so we indeed can play one one legend per turn
 				played_legend_card_this_turn = true
@@ -157,11 +162,37 @@ func get_card_with_highest_z_index(cards):
 
 func card_clicked(card: Node2D) -> void:
 	if card.slot_where_card_is:
-		# check if opponent has a card, if not attack else direct attack
-
-		pass
+		if battle_manager.is_opponent_turn == false:
+			if card not in battle_manager.player_cards_that_attacked_this_turn:
+				# check if opponent has a card, if not attack else direct attack
+				if battle_manager.opponent_cards_on_battle_field.size() == 0:
+					battle_manager.direct_attack(card, "player")
+					return
+				else:
+					select_card_for_attack(card)
 	else:
 		start_drag(card)
+	pass
+
+func select_card_for_attack(card) -> void:
+	if selected_legend:
+		# TODO: create the damn SELECTED_OFFSET constant
+		if selected_legend == card:
+			selected_legend.position.y += 20
+			selected_legend = null
+		else:
+			selected_legend.position.y += 20
+			selected_legend = card
+			selected_legend.position.y -= 20
+	else:
+		selected_legend = card
+		selected_legend.position.y -= 20
+	pass
+
+func unselect_selected_legend() -> void:
+	if selected_legend:
+		selected_legend.position.y += 20
+		selected_legend = null
 	pass
 
 func on_left_mouse_button_released() -> void:
