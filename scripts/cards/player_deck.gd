@@ -14,7 +14,7 @@ var card_scene = preload("res://scenes/card.tscn")
 # this is practically the cards or number of cards we want to instantiate
 # we'd also look at the cards database for the name and fill in the stats
 var player_deck: Array = ["joker_red", "joker_black", "spades_A",
-	"hearts_A","joker_black", "spades_A", "hearts_A",]
+	"hearts_A","joker_black", "spades_A", "diamonds_A", "diamonds_A"]
 var drawn_card_this_turn: bool = false
 
 # Called when the node enters the scene tree for the first time.

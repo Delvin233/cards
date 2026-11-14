@@ -39,7 +39,8 @@ folder_colors={
 
 2d_physics/layer_1="card"
 2d_physics/layer_2="card_slot"
-2d_physics/layer_3="deck"
+2d_physics/layer_3="player_deck"
+2d_physics/layer_4="opponent_card"
 
 [physics]
 

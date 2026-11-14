@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://c0som0pmgg64w" path="res://scenes/opponent_card_slot.tscn" id="9_85g3d"]
 [ext_resource type="Script" uid="uid://dphakdayvy0xm" path="res://scripts/cards/battle_manager.gd" id="10_choun"]
 [ext_resource type="Texture2D" uid="uid://bgj1o5d58h3th" path="res://assets/cardz/back/card_back_blue.png" id="13_trceg"]
+[ext_resource type="Script" uid="uid://bdtnfrk4sh78v" path="res://scripts/fps.gd" id="14_a8y0u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tipki"]
 size = Vector2(124, 180)
@@ -210,3 +211,15 @@ scale = Vector2(0.2, 0.2)
 
 [node name="Sprite2D" type="Sprite2D" parent="Opponent_discard_pile" unique_id=2107386786]
 texture = ExtResource("13_trceg")
+
+[node name="fps_hud" type="CanvasLayer" parent="." unique_id=466900820]
+
+[node name="fps_label" type="RichTextLabel" parent="fps_hud" unique_id=1105128680]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -89.0
+offset_bottom = 40.0
+grow_horizontal = 0
+text = "fps"
+script = ExtResource("14_a8y0u")

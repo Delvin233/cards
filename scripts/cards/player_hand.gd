@@ -37,7 +37,7 @@ func update_hand_positions(speed: float):
 	pass
 
 func calc_card_position(index) -> float:
-	var x_offset = (player_hand.size() - 1) * CARD_WIDTH
+	var x_offset:float = (player_hand.size() - 1) * CARD_WIDTH
 	var total_width = center_screen_x + (index * CARD_WIDTH) - x_offset/2
 
 	return total_width

@@ -256,6 +256,8 @@ vertical_alignment = 1
 libraries/ = SubResource("AnimationLibrary_kg30u")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1453749018]
+collision_layer = 8
+collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=183221454]
 shape = SubResource("RectangleShape2D_snj32")

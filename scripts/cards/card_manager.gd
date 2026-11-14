@@ -163,13 +163,14 @@ func get_card_with_highest_z_index(cards):
 func card_clicked(card: Node2D) -> void:
 	if card.slot_where_card_is:
 		if battle_manager.is_opponent_turn == false:
-			if card not in battle_manager.player_cards_that_attacked_this_turn:
-				# check if opponent has a card, if not attack else direct attack
-				if battle_manager.opponent_cards_on_battle_field.size() == 0:
-					battle_manager.direct_attack(card, "player")
-					return
-				else:
-					select_card_for_attack(card)
+			if battle_manager.player_is_attacking == false:
+				if card not in battle_manager.player_cards_that_attacked_this_turn:
+					# check if opponent has a card, if not attack else direct attack
+					if battle_manager.opponent_cards_on_battle_field.size() == 0:
+						battle_manager.direct_attack(card, "player")
+						return
+					else:
+						select_card_for_attack(card)
 	else:
 		start_drag(card)
 	pass

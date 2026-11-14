@@ -1,0 +1,3 @@
+extends Node
+# NOTE: I kinda realized the magic is kinda behaving like a spell...
+# so id be calling them spells
