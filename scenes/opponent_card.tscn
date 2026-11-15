@@ -252,6 +252,18 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="magic" type="RichTextLabel" parent="." unique_id=1668138023]
+modulate = Color(0.10139788, 0.17719135, 0.48281598, 1)
+offset_left = -160.0
+offset_top = -364.0
+offset_right = 244.0
+offset_bottom = -132.0
+theme_override_font_sizes/normal_font_size = 32
+text = "i guess a spell is basically magic
+and it'd enter a magic slot "
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=148765073]
 libraries/ = SubResource("AnimationLibrary_kg30u")
 

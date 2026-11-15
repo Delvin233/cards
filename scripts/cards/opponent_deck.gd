@@ -12,7 +12,7 @@ var card_scene = preload("res://scenes/opponent_card.tscn")
 # this is practically the cards or number of cards we want to instantiate
 # we'd also look at the cards database for the name and fill in the stats
 var opponent_deck: Array = ["joker_red", "joker_black", "spades_A",
-	"hearts_A","joker_black", "spades_A", "hearts_A",]
+	"hearts_A","joker_black", "spades_A", ]
 # var drawn_card_this_turn: bool = false
 
 # Called when the node enters the scene tree for the first time.
@@ -58,6 +58,7 @@ func draw_card():
 	else:
 		print("file doesnt exist")
 
+	# we'd give you magic later
 	new_card.attack =  CARDS_DATABASE.CARDS[card_drawn][0]
 	new_card.health =  CARDS_DATABASE.CARDS[card_drawn][1]
 	new_card.card_type = CARDS_DATABASE.CARDS[card_drawn][2]

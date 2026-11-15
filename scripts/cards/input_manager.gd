@@ -4,14 +4,16 @@ signal LeftMouseClicked
 signal LeftMouseReleased
 
 @onready var card_manager: Node2D = $"../card_manager"
-@onready var battle_manager: Node2D = $"../battle_manager"
+@onready var battle_manager: Node = $"../battle_manager"
 @onready var deck: Node2D = $"../player_deck"
 
-const CARD_COLLISION_MASK: int = 1
+const CARD_COLLISION_MASK: int = 1 # player
 const CARD_COLLISION_MASK_DECK: int = 4 # its 4 because in when you print the mask at 3
 # like its said in the inspector, you'd get an output of 4
 const CARD_COLLISION_MASK_OPPONENT: int = 8 # 8 because the value at mask 4 in the inspector
 # prints 8
+
+var inputs_disabled: bool = false
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index ==  MOUSE_BUTTON_LEFT:
@@ -22,6 +24,11 @@ func _input(event: InputEvent) -> void:
 			emit_signal("LeftMouseReleased")
 
 func raycast_at_cursor() -> void:
+	if inputs_disabled:
+		return # we dont want to run the code below when we disable inputs...
+				# though Godot has a function to do that, i guess we can
+				# do it how we want manually
+
 	var space_state = get_world_2d().direct_space_state
 	var parameters = PhysicsPointQueryParameters2D.new()
 	parameters.position = get_global_mouse_position()
@@ -40,8 +47,6 @@ func raycast_at_cursor() -> void:
 				deck.draw_card()
 		elif result_collision_mask == CARD_COLLISION_MASK_OPPONENT:
 			# card click
-			var card_found: Node2D = result[0].collider.get_parent()
-			battle_manager.opponent_card_selected(card_found)
-
+			battle_manager.opponent_card_selected(result[0].collider.get_parent())
 		pass
 	pass

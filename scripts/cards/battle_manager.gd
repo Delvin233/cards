@@ -265,14 +265,14 @@ func attack(attacking_card: Node2D, defending_card: Node2D, attacker: String) ->
 
 	# after the attack ends
 	if attacker == "player":
-		player_is_attacking = true
+		player_is_attacking = false
 
 		end_turn_button.disabled = false
 		end_turn_button.visible = true
 	pass
 
 func opponent_card_selected(defending_card: Node2D) -> void:
-	var attacking_card: Node2D = card_manager.selected_legend(defending_card)
+	var attacking_card: Node2D = card_manager.selected_legend
 	if attacking_card:
 			if defending_card in opponent_cards_on_battle_field:
 				if player_is_attacking == false:
@@ -338,4 +338,13 @@ func end_opponent_turn() -> void:
 	is_opponent_turn = false
 	end_turn_button.disabled = false
 	end_turn_button.visible = true
+	pass
+
+func enable_end_turn_button(is_enabled: bool) -> void:
+	if is_enabled:
+		end_turn_button.disabled = false
+		end_turn_button.visible = true
+	else:
+		end_turn_button.disabled = true
+		end_turn_button.visible = false
 	pass

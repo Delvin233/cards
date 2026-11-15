@@ -8,7 +8,11 @@ var slot_where_card_is: Node2D
 var attack
 var health
 var card_type
+var magic_label
 var defeated: bool = false
+# i lowkey wonder what type a script would be?
+# Resource? Script? GDScript? oh well
+var magic_script
 
 @onready var card: Node2D = $"."
 @onready var area_2d: Area2D = $Area2D

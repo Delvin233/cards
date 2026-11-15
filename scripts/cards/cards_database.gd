@@ -1,17 +1,17 @@
 # extends Resource
 # class_name Cards_Data
 
-var diamonds_A_spell: Resource = preload("res://scripts/cards/magic_cards/diamonds_A_spell.gd")
-
 const CARDS = {
-	# 			 attack, health, card_type, magic_ability
+	# 			 attack, health, card_type, magic_description, magic_script
 	"joker_red" = [3, 6, "legend", null, null],
 	"joker_black" = [2, 4, "legend", null, null],
 	"spades_A" = [4, 8, "legend", null, null],
 	"hearts_A" = [5, 10, "legend", null, null],
 
-	"diamonds_A" = [null, null, "magic",
+	"clubs_A" = [null, null,
+		"magic",
 		"Deal 6 damge to all opponent cards",
+		"res://scripts/cards/magic_cards/clubs_A_spell.gd"
 		],
 	# "clubs_A" = [5, 10],
 	}

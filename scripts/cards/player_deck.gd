@@ -14,7 +14,7 @@ var card_scene = preload("res://scenes/card.tscn")
 # this is practically the cards or number of cards we want to instantiate
 # we'd also look at the cards database for the name and fill in the stats
 var player_deck: Array = ["joker_red", "joker_black", "spades_A",
-	"hearts_A","joker_black", "spades_A", "diamonds_A", "diamonds_A"]
+	"hearts_A","joker_black", "spades_A", "clubs_A", "clubs_A"]
 var drawn_card_this_turn: bool = false
 
 # Called when the node enters the scene tree for the first time.
@@ -46,7 +46,7 @@ func draw_card():
 
 	rich_text_label.text = str(player_deck.size())
 
-	var new_card = card_scene.instantiate()
+	var new_card: Node2D = card_scene.instantiate()
 
 	# id create an array of paths and loop through it
 	# and check if the file exists
@@ -58,8 +58,8 @@ func draw_card():
 		"res://assets/cardz/joker/" + card_drawn + ".png",
 		"res://assets/cardz/spades/" + card_drawn + ".png",
 		"res://assets/cardz/hearts/" + card_drawn + ".png",
-		"res://assets/cardz/club/" + card_drawn + ".png",
-		"res://assets/cardz/diamond/" + card_drawn + ".png",
+		"res://assets/cardz/clubs/" + card_drawn + ".png",
+		"res://assets/cardz/diamonds/" + card_drawn + ".png",
 		]
 	var final_path = ""
 	for path in possible_paths:
@@ -72,15 +72,28 @@ func draw_card():
 	else:
 		print("file doesnt exist")
 
-	new_card.attack =  CARDS_DATABASE.CARDS[card_drawn][0]
-	new_card.health =  CARDS_DATABASE.CARDS[card_drawn][1]
-	new_card.card_type = CARDS_DATABASE.CARDS[card_drawn][2]
-	# new_card.magic_label = CARDS_DATABASE.CARDS[card_drawn][2]
-
-	new_card.get_node("attack").text = str(new_card.attack)
-	new_card.get_node("health").text = str(new_card.health)
 
 	new_card.card_type = CARDS_DATABASE.CARDS[card_drawn][2]
+
+	if new_card.card_type == "legend":
+		new_card.attack =  CARDS_DATABASE.CARDS[card_drawn][0]
+		new_card.health =  CARDS_DATABASE.CARDS[card_drawn][1]
+
+		new_card.get_node("attack").text = str(new_card.attack)
+		new_card.get_node("health").text = str(new_card.health)
+		new_card.get_node("magic").visible = false
+
+	else:
+		new_card.magic_label = CARDS_DATABASE.CARDS[card_drawn][3]
+
+		new_card.get_node("attack").visible = false
+		new_card.get_node("health").visible = false
+		new_card.get_node("magic").text = new_card.magic_label
+
+		var magic_script_path = CARDS_DATABASE.CARDS[card_drawn][4]
+		if magic_script_path:
+			new_card.magic_script = load(magic_script_path).new()
+		pass
 
 	card_manager.add_child(new_card)
 	# name the card so the debug can be readable instead of some random numbers

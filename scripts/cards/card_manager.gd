@@ -7,7 +7,7 @@ extends Node2D
 const CARD_COLLISION_MASK: int = 1
 const CARD_COLLISION_MASK_SLOT: int = 2
 const DEFAULT_CARD_MOVEMENT_SPEED: float = 0.1
-const CARD_SCALE_BIGGER:float = 0.28
+const CARD_SCALE_BIGGER:float = 0.4
 const CARD_SCALE_SMALLER: float = 0.25
 const CARD_SCALE_IN_SLOT: float = 0.18
 
@@ -105,6 +105,9 @@ func on_hovered_off_card(card: Node2D):
 	pass
 
 func highlight_card(card, hovered: bool) -> void:
+	if card.slot_where_card_is:
+		return
+
 	if hovered == true:
 		card.scale = Vector2(CARD_SCALE_BIGGER, CARD_SCALE_BIGGER)
 		card.z_index = 2
@@ -126,23 +129,35 @@ func end_drag():
 	if card_slot_found and not card_slot_found.card_in_slot:
 		# check the type of the card
 		if card_being_dragged.card_type == card_slot_found.card_slot_type:
-			if !played_legend_card_this_turn:
-				card_being_dragged.scale = Vector2(CARD_SCALE_IN_SLOT, CARD_SCALE_IN_SLOT)
-				card_being_dragged.slot_where_card_is = card_slot_found
-				card_being_dragged.z_index = -1
-				is_hovering_over_card = false
-
-				player_hand.remove_card_from_hand(card_being_dragged)
-				card_being_dragged.position = card_slot_found.position
-				card_slot_found.card_in_slot = true
-
-				battle_manager.player_cards_on_battlefield.append(card_being_dragged)
+			if card_being_dragged.card_type == "legend" and played_legend_card_this_turn:
+				player_hand.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVEMENT_SPEED)
 				card_being_dragged = null
-				card_slot_found.get_node("Area2D/CollisionShape2D").disabled = true
-
-				# setting it back to true so we indeed can play one one legend per turn
-				played_legend_card_this_turn = true
 				return
+
+			card_being_dragged.scale = Vector2(CARD_SCALE_IN_SLOT, CARD_SCALE_IN_SLOT)
+			card_being_dragged.slot_where_card_is = card_slot_found
+			card_being_dragged.z_index = -1
+			is_hovering_over_card = false
+
+			player_hand.remove_card_from_hand(card_being_dragged)
+			card_being_dragged.position = card_slot_found.position
+			card_slot_found.card_in_slot = true
+
+			card_slot_found.get_node("Area2D/CollisionShape2D").disabled = true
+
+			# setting it back to true so we indeed can play one one legend per turn
+			if card_being_dragged.card_type == "legend":
+				battle_manager.player_cards_on_battlefield.append(card_being_dragged)
+				played_legend_card_this_turn = true
+			else:
+				card_being_dragged.magic_script.trigger_magic(
+					battle_manager,
+					card_being_dragged,
+					input_manager
+					)
+
+			card_being_dragged = null
+			return
 	player_hand.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVEMENT_SPEED)
 	card_being_dragged = null
 	pass
@@ -162,15 +177,19 @@ func get_card_with_highest_z_index(cards):
 
 func card_clicked(card: Node2D) -> void:
 	if card.slot_where_card_is:
-		if battle_manager.is_opponent_turn == false:
-			if battle_manager.player_is_attacking == false:
-				if card not in battle_manager.player_cards_that_attacked_this_turn:
-					# check if opponent has a card, if not attack else direct attack
-					if battle_manager.opponent_cards_on_battle_field.size() == 0:
-						battle_manager.direct_attack(card, "player")
-						return
-					else:
-						select_card_for_attack(card)
+		if battle_manager.is_opponent_turn:
+			return
+		if battle_manager.player_is_attacking:
+			return
+		if card in battle_manager.player_cards_that_attacked_this_turn:
+			return
+		if card.card_type != "legend":
+			return
+		# check if opponent has a card, if not attack else direct attack
+		if battle_manager.opponent_cards_on_battle_field.size() == 0:
+			battle_manager.direct_attack(card, "player")
+		else:
+			select_card_for_attack(card)
 	else:
 		start_drag(card)
 	pass
