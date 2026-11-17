@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://dp5vd6c6k5wmc"]
+
+[ext_resource type="Script" uid="uid://b56j1qu5w3us8" path="res://scripts/cards/card_manager.gd" id="1_wx14n"]
+[ext_resource type="Script" uid="uid://b8likndfxeiph" path="res://scripts/cards/opponent_hand.gd" id="2_cdiv0"]
+[ext_resource type="Script" uid="uid://csbnp00lemssd" path="res://scripts/cards/input_manager.gd" id="3_leaf2"]
+[ext_resource type="Script" uid="uid://ckbis73c86cv4" path="res://scripts/cards/opponent_deck.gd" id="4_gsj54"]
+[ext_resource type="Texture2D" uid="uid://88tk0472v5f0" path="res://assets/cardz/back/card_back_black.png" id="5_ulu4k"]
+[ext_resource type="PackedScene" uid="uid://c0som0pmgg64w" path="res://scenes/opponent_card_slot.tscn" id="6_arsi0"]
+[ext_resource type="Script" uid="uid://cd28v00fpxgxe" path="res://scripts/cards/legend_slot.gd" id="7_i5n4q"]
+[ext_resource type="Script" uid="uid://d243vs4k6w74k" path="res://scripts/cards/magic_slot.gd" id="8_w8x57"]
+[ext_resource type="Script" uid="uid://dphakdayvy0xm" path="res://scripts/cards/battle_manager.gd" id="9_wau1k"]
+[ext_resource type="Texture2D" uid="uid://bgj1o5d58h3th" path="res://assets/cardz/back/card_back_blue.png" id="10_t5ttn"]
+
+[node name="opponent_field" type="Node2D" unique_id=1614935157]
+
+[node name="card_manager" type="Node2D" parent="." unique_id=1466918]
+script = ExtResource("1_wx14n")
+
+[node name="opponent_hand" type="Node2D" parent="." unique_id=1820636184]
+script = ExtResource("2_cdiv0")
+
+[node name="input_manager" type="Node2D" parent="." unique_id=265558440]
+script = ExtResource("3_leaf2")
+
+[node name="opponent_deck" type="Node2D" parent="." unique_id=1620295517]
+position = Vector2(1770, 190)
+script = ExtResource("4_gsj54")
+
+[node name="Sprite2D" type="Sprite2D" parent="opponent_deck" unique_id=1533179964]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("5_ulu4k")
+
+[node name="opponent_slots" type="Node" parent="." unique_id=445335202]
+
+[node name="legend_slots" type="Node" parent="opponent_slots" unique_id=1166656992]
+
+[node name="opponent_card_slot" parent="opponent_slots/legend_slots" unique_id=1251990209 instance=ExtResource("6_arsi0")]
+position = Vector2(968, 322)
+script = ExtResource("7_i5n4q")
+
+[node name="opponent_card_slot4" parent="opponent_slots/legend_slots" unique_id=998036973 instance=ExtResource("6_arsi0")]
+position = Vector2(1068, 322)
+script = ExtResource("7_i5n4q")
+
+[node name="opponent_card_slot5" parent="opponent_slots/legend_slots" unique_id=1017646696 instance=ExtResource("6_arsi0")]
+position = Vector2(1168, 322)
+script = ExtResource("7_i5n4q")
+
+[node name="opponent_card_slot2" parent="opponent_slots/legend_slots" unique_id=1161056468 instance=ExtResource("6_arsi0")]
+position = Vector2(868, 322)
+script = ExtResource("7_i5n4q")
+
+[node name="opponent_card_slot3" parent="opponent_slots/legend_slots" unique_id=1472622768 instance=ExtResource("6_arsi0")]
+position = Vector2(768, 322)
+script = ExtResource("7_i5n4q")
+
+[node name="magic_slots" type="Node" parent="opponent_slots" unique_id=514440655]
+
+[node name="opponent_card_slot6" parent="opponent_slots/magic_slots" unique_id=1299398081 instance=ExtResource("6_arsi0")]
+position = Vector2(968, 178)
+script = ExtResource("8_w8x57")
+
+[node name="opponent_card_slot7" parent="opponent_slots/magic_slots" unique_id=507411838 instance=ExtResource("6_arsi0")]
+position = Vector2(1068, 178)
+script = ExtResource("8_w8x57")
+
+[node name="opponent_card_slot8" parent="opponent_slots/magic_slots" unique_id=1492885975 instance=ExtResource("6_arsi0")]
+position = Vector2(1168, 178)
+script = ExtResource("8_w8x57")
+
+[node name="opponent_card_slot9" parent="opponent_slots/magic_slots" unique_id=718552978 instance=ExtResource("6_arsi0")]
+position = Vector2(868, 178)
+script = ExtResource("8_w8x57")
+
+[node name="opponent_card_slot10" parent="opponent_slots/magic_slots" unique_id=1391603513 instance=ExtResource("6_arsi0")]
+position = Vector2(768, 178)
+script = ExtResource("8_w8x57")
+
+[node name="battle_manager" type="Node" parent="." unique_id=367788176]
+script = ExtResource("9_wau1k")
+
+[node name="end_turn_button" type="Button" parent="." unique_id=85660290]
+offset_left = 205.0
+offset_top = 566.0
+offset_right = 324.0
+offset_bottom = 642.0
+text = "end_turn"
+
+[node name="battle_timer" type="Timer" parent="." unique_id=372853999]
+
+[node name="opponent_health_node" type="RichTextLabel" parent="." unique_id=1999054674]
+offset_left = 1276.0
+offset_top = 123.0
+offset_right = 1455.0
+offset_bottom = 192.0
+theme_override_font_sizes/normal_font_size = 32
+text = "health_val "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Opponent_discard_pile" type="Node2D" parent="." unique_id=1410328683]
+position = Vector2(618, 281)
+scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Opponent_discard_pile" unique_id=41432737]
+texture = ExtResource("10_t5ttn")
