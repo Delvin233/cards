@@ -2,7 +2,7 @@ extends Node2D
 
 @onready var card_manager: Node2D = $"../card_manager"
 
-const CARD_WIDTH: int = 100
+const CARD_WIDTH: int = 150
 const HAND_Y_POSITION: int = 0
 const DEFAULT_CARD_MOVEMENT_SPEED: float = 0.2
 
@@ -14,11 +14,6 @@ var center_screen_x: float
 func _ready() -> void:
 	center_screen_x = get_viewport().size.x / 2
 	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
 func add_card_to_hand(card, speed: float):
 	if card not in opponent_hand:

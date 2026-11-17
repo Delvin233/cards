@@ -232,10 +232,10 @@ shape = SubResource("RectangleShape2D_gtmrp")
 
 [node name="attack" type="RichTextLabel" parent="." unique_id=175436975]
 modulate = Color(0, 0, 0.55, 1)
-offset_left = -244.0
-offset_top = 152.0
-offset_right = -204.0
-offset_bottom = 197.0
+offset_left = 84.0
+offset_top = -364.0
+offset_right = 124.0
+offset_bottom = -319.0
 scale = Vector2(4, 4)
 theme_override_font_sizes/normal_font_size = 32
 text = "0"
@@ -246,10 +246,10 @@ vertical_alignment = 1
 
 [node name="health" type="RichTextLabel" parent="." unique_id=1107420508]
 modulate = Color(0, 0, 0.55, 1)
-offset_left = 84.0
-offset_top = -352.0
-offset_right = 124.0
-offset_bottom = -307.0
+offset_left = -100.0
+offset_top = -364.0
+offset_right = -60.0
+offset_bottom = -319.0
 scale = Vector2(4, 4)
 theme_override_font_sizes/normal_font_size = 32
 text = "0"
@@ -258,13 +258,13 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="magic" type="RichTextLabel" parent="." unique_id=285455565]
+[node name="ability" type="RichTextLabel" parent="." unique_id=285455565]
 modulate = Color(0.10139788, 0.17719135, 0.48281598, 1)
 z_index = 1
-offset_left = -148.0
-offset_top = -364.0
-offset_right = 256.0
-offset_bottom = -92.0
+offset_left = -248.0
+offset_top = 84.0
+offset_right = 156.0
+offset_bottom = 356.0
 theme_override_font_sizes/normal_font_size = 48
 text = "i guess a spell is basically magic
 and it'd enter a magic slot "

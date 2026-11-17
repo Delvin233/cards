@@ -62,7 +62,7 @@ func draw_card():
 	new_card.attack =  CARDS_DATABASE.CARDS[card_drawn][0]
 	new_card.health =  CARDS_DATABASE.CARDS[card_drawn][1]
 	new_card.card_type = CARDS_DATABASE.CARDS[card_drawn][2]
-	# new_card.magic_label = CARDS_DATABASE.CARDS[card_drawn][2]
+	# new_card.magic_ability_label = CARDS_DATABASE.CARDS[card_drawn][2]
 
 	new_card.get_node("attack").text = str(new_card.attack)
 	new_card.get_node("health").text = str(new_card.health)

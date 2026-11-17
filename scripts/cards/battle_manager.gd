@@ -1,6 +1,7 @@
 extends Node
 
 @onready var card_manager: Node2D = $"../card_manager"
+@onready var input_manager: Node2D = $"../input_manager"
 @onready var end_turn_button: Button = $"../end_turn_button"
 @onready var opponent_deck_node: Node2D = $"../opponent_deck"
 @onready var player_deck: Node2D = $"../player_deck"
@@ -28,7 +29,8 @@ var player_cards_that_attacked_this_turn: Array = []
 var is_opponent_turn: bool = false
 var opponent_discarded_cards: Array = []
 var player_discarded_cards: Array = []
-var player_is_attacking: bool = false
+
+# var player_is_attacking: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -138,6 +140,7 @@ func playing_card_on_opponent_turn() -> void:
 	opponent_hand_node.remove_card_from_hand(highest_opponent_card_in_hand)
 
 	# the card has to know its in the slot
+	# we could just reappend that slot after the card gets destroyed
 	highest_opponent_card_in_hand.slot_where_card_is = random_empty_opponent_card_slot
 
 	# after removing it from the hand, we place it in the cards on the battlefield array
@@ -147,6 +150,11 @@ func playing_card_on_opponent_turn() -> void:
 	await battle_timer.timeout
 	pass
 
+func direct_damage_to_opponent_health(damage: int) -> void:
+	opponent_health = max(0, opponent_health - damage)
+	opponent_health_node.text = str(opponent_health)
+	pass
+
 func direct_attack(attacking_card: Node2D, attacker: String) -> void:
 	# print("direct_attack")
 
@@ -154,10 +162,10 @@ func direct_attack(attacking_card: Node2D, attacker: String) -> void:
 	if attacker == "opponent":
 		new_pos_y = 890
 	else:
-		end_turn_button.disabled = true
-		end_turn_button.visible = false
+		input_manager.inputs_disabled = true
+		enable_end_turn_button(false)
 
-		player_is_attacking = true
+		# player_is_attacking = true
 		player_cards_that_attacked_this_turn.append(attacking_card)
 		new_pos_y = 0
 
@@ -195,7 +203,12 @@ func direct_attack(attacking_card: Node2D, attacker: String) -> void:
 
 	# after the direct attack ends
 	if attacker == "player":
-		player_is_attacking = false
+		if attacking_card.magic_ability_script:
+			await attacking_card.magic_ability_script.trigger_magic_or_ability(
+				self, attacking_card, input_manager, "after_attack")
+
+		input_manager.inputs_disabled = false
+		enable_end_turn_button(true)
 
 		end_turn_button.disabled = false
 		end_turn_button.visible = true
@@ -205,7 +218,10 @@ func attack(attacking_card: Node2D, defending_card: Node2D, attacker: String) ->
 		end_turn_button.disabled = true
 		end_turn_button.visible = false
 
-		player_is_attacking = true
+		# player_is_attacking = true
+		input_manager.inputs_disabled = true
+		enable_end_turn_button(false)
+
 		card_manager.selected_legend = null
 		player_cards_that_attacked_this_turn.append(attacking_card)
 
@@ -265,7 +281,12 @@ func attack(attacking_card: Node2D, defending_card: Node2D, attacker: String) ->
 
 	# after the attack ends
 	if attacker == "player":
-		player_is_attacking = false
+		if attacking_card.magic_ability_script:
+			await attacking_card.magic_ability_script.trigger_magic_or_ability(
+				self, attacking_card, input_manager, "after_attack")
+
+		input_manager.inputs_disabled = false
+		enable_end_turn_button(true)
 
 		end_turn_button.disabled = false
 		end_turn_button.visible = true
@@ -275,7 +296,10 @@ func opponent_card_selected(defending_card: Node2D) -> void:
 	var attacking_card: Node2D = card_manager.selected_legend
 	if attacking_card:
 			if defending_card in opponent_cards_on_battle_field:
-				if player_is_attacking == false:
+				# if player_is_attacking == false:
+					input_manager.inputs_disabled = true
+					enable_end_turn_button(false)
+
 					card_manager.selected_legend = null
 					attack(attacking_card, defending_card, "player")
 					pass
@@ -295,11 +319,16 @@ func destroy_card(card: Node2D, card_owner: String) -> void:
 		new_pos = opponent_discard_pile.position
 		if card in opponent_cards_on_battle_field:
 			opponent_cards_on_battle_field.erase(card)
-	#
+		# HACK: re adding the empty slot
+		if card.slot_where_card_is and not card.slot_where_card_is in empty_opponent_legend_card_slots:
+			empty_opponent_legend_card_slots.append(card.slot_where_card_is)
+
 	# would be nice to show the newest card that got destroyed at the top...
 	card.z_index = 1
-	player_discarded_cards.append(card)
-	opponent_discarded_cards.append(card)
+	if card_owner == "player":
+		player_discarded_cards.append(card)
+	else:
+		opponent_discarded_cards.append(card)
 	for i in player_discarded_cards:
 		card.z_index += 1
 	for i in opponent_discarded_cards:
@@ -327,6 +356,11 @@ func destroy_card(card: Node2D, card_owner: String) -> void:
 func on_end_turn_button_pressed() -> void:
 	is_opponent_turn = true
 	card_manager.unselect_selected_legend()
+
+	for card in player_cards_that_attacked_this_turn:
+		if card.magic_ability_script:
+			card.magic_ability_script.end_turn_reset()
+
 	player_cards_that_attacked_this_turn = []
 	opponent_turn()
 	pass

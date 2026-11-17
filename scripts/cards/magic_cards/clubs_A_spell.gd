@@ -3,14 +3,24 @@ extends Node
 # naaaa kinda janky name lol
 
 const DAMAGE_TO_ALL_CARDS_ON_OPPONENT_BATTLE_FIELD: int = 6
+const ABILITY_TRIGGERED_EVENT:String = "on_card_placed"
 
 var cards_to_destroy:Array = []
 
-func trigger_magic(battle_manager_reference: Node,
+#
+# NOTE: all forms of magic or abilities should use the same trigger_magic_or_ability(params)
+# function name
+func trigger_magic_or_ability(battle_manager_reference: Node,
 					card_with_magic: Node2D,
-					input_manager_refernce: Node2D) -> void:
+					input_manager_refernce: Node2D,
+					trigger_event: String) -> void:
 
-	print("magic_card_played")
+	# print("dealt 6 damage to all cards on the opponents battlefield")
+
+	# a check to make sure the ability can work at all, based on its calls in the
+	# card manager and battle manager
+	if ABILITY_TRIGGERED_EVENT != trigger_event:
+		return
 
 	# disable inputs when we trigger the magic
 	input_manager_refernce.inputs_disabled = true

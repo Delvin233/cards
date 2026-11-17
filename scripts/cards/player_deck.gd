@@ -74,6 +74,8 @@ func draw_card():
 
 
 	new_card.card_type = CARDS_DATABASE.CARDS[card_drawn][2]
+	# id use ability so that i can use the same rich text label to handle both legend
+	# and magic abilities
 
 	if new_card.card_type == "legend":
 		new_card.attack =  CARDS_DATABASE.CARDS[card_drawn][0]
@@ -81,19 +83,21 @@ func draw_card():
 
 		new_card.get_node("attack").text = str(new_card.attack)
 		new_card.get_node("health").text = str(new_card.health)
-		new_card.get_node("magic").visible = false
 
 	else:
-		new_card.magic_label = CARDS_DATABASE.CARDS[card_drawn][3]
-
 		new_card.get_node("attack").visible = false
 		new_card.get_node("health").visible = false
-		new_card.get_node("magic").text = new_card.magic_label
 
-		var magic_script_path = CARDS_DATABASE.CARDS[card_drawn][4]
-		if magic_script_path:
-			new_card.magic_script = load(magic_script_path).new()
-		pass
+	# setting up for all forms and kinds of abilities, whether magic or a legend ability
+	var magic_ability_script_path = CARDS_DATABASE.CARDS[card_drawn][4]
+	new_card.magic_ability_label = CARDS_DATABASE.CARDS[card_drawn][3]
+	if magic_ability_script_path:
+		new_card.magic_ability_script = load(magic_ability_script_path).new()
+		new_card.get_node("ability").text = new_card.magic_ability_label
+	else:
+		new_card.get_node("ability").visible = false
+
+	pass
 
 	card_manager.add_child(new_card)
 	# name the card so the debug can be readable instead of some random numbers

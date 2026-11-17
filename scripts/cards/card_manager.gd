@@ -149,11 +149,15 @@ func end_drag():
 			if card_being_dragged.card_type == "legend":
 				battle_manager.player_cards_on_battlefield.append(card_being_dragged)
 				played_legend_card_this_turn = true
-			else:
-				card_being_dragged.magic_script.trigger_magic(
+
+			# ability for both legend and magic cards
+			if card_being_dragged.magic_ability_script:
+				card_being_dragged.magic_ability_script.trigger_magic_or_ability(
 					battle_manager,
 					card_being_dragged,
-					input_manager
+					input_manager,
+					"on_card_placed" # card placed since  it'd take effect after we drop the card
+					# in the slot
 					)
 
 			card_being_dragged = null
@@ -178,8 +182,6 @@ func get_card_with_highest_z_index(cards):
 func card_clicked(card: Node2D) -> void:
 	if card.slot_where_card_is:
 		if battle_manager.is_opponent_turn:
-			return
-		if battle_manager.player_is_attacking:
 			return
 		if card in battle_manager.player_cards_that_attacked_this_turn:
 			return

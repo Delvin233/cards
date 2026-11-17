@@ -8,11 +8,11 @@ var slot_where_card_is: Node2D
 var attack
 var health
 var card_type
-var magic_label
+var magic_ability_label
 var defeated: bool = false
 # i lowkey wonder what type a script would be?
 # Resource? Script? GDScript? oh well
-var magic_script
+var magic_ability_script
 
 @onready var card: Node2D = $"."
 @onready var area_2d: Area2D = $Area2D
@@ -24,11 +24,6 @@ func _ready() -> void:
 
 	get_parent().connect_card_signals(self)
 	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 
 func _on_mouse_enterd() -> void:
 	emit_signal("Hovered", self)
