@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://t6l345fbxba"]
+
+[ext_resource type="Script" uid="uid://k7ccqgak3kbi" path="res://scripts/cards/pvp/pvp.gd" id="1_76uku"]
+[ext_resource type="PackedScene" uid="uid://c0b7r6onebibk" path="res://scenes/pvp/player_field.tscn" id="2_xvqva"]
+
+[node name="pvp" type="Node2D" unique_id=1247466881]
+script = ExtResource("1_76uku")
+player_field_scene = ExtResource("2_xvqva")
+
+[node name="host_button" type="Button" parent="." unique_id=436144681]
+offset_left = 70.0
+offset_top = 94.0
+offset_right = 114.0
+offset_bottom = 125.0
+text = "Host"
+
+[node name="join_button" type="Button" parent="." unique_id=390620153]
+offset_left = 176.0
+offset_top = 94.0
+offset_right = 214.0
+offset_bottom = 125.0
+text = "Join"

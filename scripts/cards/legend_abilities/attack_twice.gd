@@ -12,7 +12,7 @@ func trigger_magic_or_ability(battle_manager_reference: Node,
 					_input_manager_refernce: Node2D,
 					trigger_event: String) -> void:
 
-	print("can attack twice")
+	# print("can attack twice")
 
 	# a check to make sure the ability can work at all, based on its calls in the
 	# card manager and battle manager
@@ -30,5 +30,7 @@ func trigger_magic_or_ability(battle_manager_reference: Node,
 
 func end_turn_reset() -> void:
 	# print("end_turn reset for attack_twice ability")
+	#
+	# with this, we reset the ability
 	already_activated = false
 	pass

@@ -1,0 +1,66 @@
+extends Node2D
+
+@export var player_field_scene: PackedScene
+
+@onready var host_button: Button = $host_button
+@onready var join_button: Button = $join_button
+
+const PORT: int = 6767
+const SERVER_ADDRESS: String = "localhost"
+
+# create a multiplayer object using the ENet networking library
+var peer = ENetMultiplayerPeer.new()
+
+func _ready() -> void:
+	host_button.pressed.connect(on_host_button_pressed)
+	join_button.pressed.connect(on_join_button_pressed)
+
+	pass
+
+func disable_buttons() -> void:
+	host_button.disabled = true
+	host_button.visible = false
+
+	join_button.disabled = true
+	join_button.visible = false
+	pass
+
+func on_host_button_pressed() -> void:
+	disable_buttons()
+
+	# set our multiplayer object called peer to a server that listens on a port
+	peer.create_server(PORT)
+
+	# multiplaye is a built in property of all scenes in Godot
+	# multiplayer_peer is a property of multiplayer where can assign the object responsible for
+	# networking
+	multiplayer.multiplayer_peer = peer
+
+	multiplayer.peer_connected.connect(on_peer_connected)
+
+	# instantiate the player field
+	var player_scene = player_field_scene.instantiate()
+	add_child(player_scene)
+
+	pass
+
+func on_join_button_pressed() -> void:
+	disable_buttons()
+
+	# create a client
+	peer.create_client(SERVER_ADDRESS, PORT)
+
+	# multiplaye is a built in property of all scenes in Godot
+	# multiplayer_peer is a property of multiplayer where can assign the object responsible for
+	# networking
+	multiplayer.multiplayer_peer = peer
+
+	# instantiate the player field
+	var player_scene = player_field_scene.instantiate()
+	add_child(player_scene)
+
+	pass
+
+func on_peer_connected(peer_id) -> void:
+	print("player_joined")
+	pass

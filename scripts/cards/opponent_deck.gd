@@ -8,7 +8,7 @@ const CARDS_DATABASE = preload("res://scripts/cards/cards_database.gd")
 const DRAW_SPEED = 0.4
 const STARTING_HAND_SIZE: int = 5
 
-var card_scene = preload("res://scenes/opponent_card.tscn")
+var card_scene = preload("res://scenes/single_player/mode/opponent_card.tscn")
 # this is practically the cards or number of cards we want to instantiate
 # we'd also look at the cards database for the name and fill in the stats
 var opponent_deck: Array = ["joker_red", "joker_black", "spades_A",
