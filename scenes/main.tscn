@@ -18,7 +18,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tipki"]
 size = Vector2(124, 180)
 
-[node name="main" type="Node2D" unique_id=1927432130]
+[node name="MAIN_single_player" type="Node2D" unique_id=1927432130]
 
 [node name="card_manager" type="Node2D" parent="." unique_id=1198710014]
 script = ExtResource("1_0wfyh")

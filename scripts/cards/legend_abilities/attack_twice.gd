@@ -29,6 +29,6 @@ func trigger_magic_or_ability(battle_manager_reference: Node,
 	pass
 
 func end_turn_reset() -> void:
-	print("end_turn reseto")
+	# print("end_turn reset for attack_twice ability")
 	already_activated = false
 	pass

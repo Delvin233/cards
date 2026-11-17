@@ -22,7 +22,7 @@ func trigger_magic_or_ability(battle_manager_reference: Node,
 					input_manager_refernce: Node2D,
 					trigger_event: String) -> void:
 
-	print("spiral_arrow_triggered")
+	# print("spiral_arrow_triggered")
 
 	# a check to make sure the ability can work at all, based on its calls in the
 	# card manager and battle manager
@@ -49,5 +49,5 @@ func trigger_magic_or_ability(battle_manager_reference: Node,
 	pass
 
 func end_turn_reset() -> void:
-	print("turn ended")
+	print("turn ended for spiral arrow ability")
 	pass
