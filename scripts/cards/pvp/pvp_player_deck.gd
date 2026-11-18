@@ -38,25 +38,34 @@ func draw_initial_hand() -> void:
 	deck_timer.start()
 	await deck_timer.timeout
 
+	# just to give a small wait between each card thats drawn... eye candy lol
+	deck_timer.wait_time = 0.1
+
 	# knowing who is calling this function
 	# its "1" for the host and some random numbers for the joiner(s)
 	# also since this would initially run on the host, his id is 1, and that value
-	# is used to make the conditional in the draw_here_and_for_peers_opponents rpc function
+	# is used to make the conditional in the draw_for_player_and_let_it_show_on_opponent_screen_that_player_drew rpc function
 	var player_id = multiplayer.get_unique_id()
 
 	# drawing cards for both player and opponent
 	for i in range(STARTING_HAND_SIZE):
-		draw_here_and_for_peers_opponents(player_id)
-		rpc("draw_here_and_for_peers_opponents", player_id)
+		draw_for_player_and_let_it_show_on_opponent_screen_that_player_drew(player_id)
+		rpc("draw_for_player_and_let_it_show_on_opponent_screen_that_player_drew", player_id)
 		drawn_card_this_turn = false
+
+		deck_timer.start()
+		await deck_timer.timeout
 	drawn_card_this_turn = true
 	pass
 
 # this would run for player and for connected clients
 @rpc("any_peer")
-func draw_here_and_for_peers_opponents(player_id) -> void:
-
-	# if the player calls this function
+func draw_for_player_and_let_it_show_on_opponent_screen_that_player_drew(player_id) -> void:
+	# multiplayer is quite interesting...
+	# lots of illusion here and there...
+	# so whoever calls this function, his id would be used to draw for himself or for an
+	# opponent.
+	# host's player id is normally = 1, connected peers, is some random numbers
 	if multiplayer.get_unique_id() == player_id:
 		draw_card()
 	else:
@@ -65,18 +74,17 @@ func draw_here_and_for_peers_opponents(player_id) -> void:
 		# ideally create an autoload/singleton/global for the opponent scene would help a lot
 		# Below, we get parent of the player field, then the pvp node, then the  opponent node(s)
 		get_parent().get_parent().get_node("opponent_field/opponent_deck").draw_card()
-
 	pass
 
 func deck_clicked() -> void:
 	# NOTE: remove the comments after testing if drawing works
-	# if drawn_card_this_turn:
-	# 	return
+	if drawn_card_this_turn:
+		return
 
 	var player_id = multiplayer.get_unique_id()
 
-	draw_here_and_for_peers_opponents(player_id)
-	rpc("draw_here_and_for_peers_opponents", player_id)
+	draw_for_player_and_let_it_show_on_opponent_screen_that_player_drew(player_id)
+	rpc("draw_for_player_and_let_it_show_on_opponent_screen_that_player_drew", player_id)
 
 	pass
 

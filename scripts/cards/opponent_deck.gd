@@ -44,8 +44,8 @@ func draw_card():
 		"res://assets/cardz/joker/" + card_drawn + ".png",
 		"res://assets/cardz/spades/" + card_drawn + ".png",
 		"res://assets/cardz/hearts/" + card_drawn + ".png",
-		"res://assets/cardz/club/" + card_drawn + ".png",
-		"res://assets/cardz/diamond/" + card_drawn + ".png",
+		"res://assets/cardz/clubs/" + card_drawn + ".png",
+		"res://assets/cardz/diamonds/" + card_drawn + ".png",
 		]
 	var final_path = ""
 	for path in possible_paths:

@@ -45,9 +45,7 @@ func on_host_button_pressed() -> void:
 
 	# NOTE: we could have connected the opponent field here, but we only want it to show
 	# when the opponent really connects...
-	# hence we'd use the on_peer_connected function
-	#
-
+	# hence we'd use the on_peer_connected function which we called some lines above
 	pass
 
 func on_join_button_pressed() -> void:
@@ -72,12 +70,16 @@ func on_join_button_pressed() -> void:
 	player_scene.client_setup()
 	pass
 
+# this actually kinda belongs to the host lol
 func on_peer_connected(peer_id) -> void:
 	print("player_joined")
 
 	# instantiate the opponent field
+	# its actually funny that its kinda like a visual trick but its not lol...
+	# the player would see you as an opponent, yet the other player sees you, who sees him
+	# as an opponent, as an opponent lol
 	var opponent_scene = opponent_field_scene.instantiate()
 	add_child(opponent_scene)
 
-	get_node("player_field").client_setup()
+	get_node("player_field").host_setup()
 	pass

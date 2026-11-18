@@ -19,6 +19,8 @@ var magic_ability_script
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	# TODO: checkout mouse_shape_entered signal in the inspector...
+	# i think it can fix some of the hover issues.
 	area_2d.mouse_entered.connect(_on_mouse_enterd)
 	area_2d.mouse_exited.connect(_on_mouse_exited)
 

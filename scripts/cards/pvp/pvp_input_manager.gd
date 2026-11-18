@@ -5,7 +5,7 @@ signal LeftMouseReleased
 
 @onready var card_manager: Node2D = $"../card_manager"
 @onready var battle_manager: Node = $"../battle_manager"
-@onready var deck: Node2D = $"../player_deck"
+@onready var player_deck: Node2D = $"../player_deck"
 
 const CARD_COLLISION_MASK: int = 1 # player
 const CARD_COLLISION_MASK_DECK: int = 4 # its 4 because in when you print the mask at 3
@@ -47,8 +47,8 @@ func raycast_at_cursor() -> void:
 			if card_found:
 				card_manager.card_clicked(card_found)
 		elif result_collision_mask == CARD_COLLISION_MASK_DECK:
-				# deck clicked
-				deck.draw_card()
+				# player_deck clicked
+				player_deck.deck_clicked()
 		elif result_collision_mask == CARD_COLLISION_MASK_OPPONENT:
 			# card click
 			battle_manager.opponent_card_selected(result[0].collider.get_parent())

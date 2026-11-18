@@ -44,7 +44,7 @@ func raycast_at_cursor() -> void:
 				card_manager.card_clicked(card_found)
 		elif result_collision_mask == CARD_COLLISION_MASK_DECK:
 				# player_deck clicked
-				player_deck.deck_clicked()
+				player_deck.draw_card()
 		elif result_collision_mask == CARD_COLLISION_MASK_OPPONENT:
 			# card click
 			battle_manager.opponent_card_selected(result[0].collider.get_parent())

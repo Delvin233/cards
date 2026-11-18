@@ -47,6 +47,11 @@ func client_setup() -> void:
 	battle_manager.player_health = STARTING_HEALTH
 	battle_manager.opponent_health = STARTING_HEALTH
 
+	# set initial deck set and draw the initial cards
+	# TODO: create the deck size function in the opponent deck
+	get_parent().get_node("opponent_field/opponent_deck").deck_size = 8
+	get_parent().get_node("opponent_field/opponent_deck/RichTextLabel").text = "8"
+
 	player_deck.draw_initial_hand() # TODO: create the function in the pvp player deck script
 
 	pass
