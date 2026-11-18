@@ -39,16 +39,11 @@ func _ready() -> void:
 	battle_timer.one_shot = true
 	battle_timer.wait_time = 1.0
 
-	empty_opponent_legend_card_slots.append($"../opponent_slots/legend_slots/opponent_card_slot",)
-	empty_opponent_legend_card_slots.append($"../opponent_slots/legend_slots/opponent_card_slot4",)
-	empty_opponent_legend_card_slots.append($"../opponent_slots/legend_slots/opponent_card_slot5",)
-	empty_opponent_legend_card_slots.append($"../opponent_slots/legend_slots/opponent_card_slot2",)
-	empty_opponent_legend_card_slots.append($"../opponent_slots/legend_slots/opponent_card_slot3")
+	# NOTE: this would now be handled in the game setup script for pvp
+	# player_health = STARTING_HEALTH
+	# player_health_node.text = str(player_health)
 
-	player_health = STARTING_HEALTH
-	player_health_node.text = str(player_health)
-
-	opponent_health = STARTING_HEALTH
+	# opponent_health = STARTING_HEALTH
 	# opponent_health_node.text = str(opponent_health)
 	pass # Replace with function body.
 

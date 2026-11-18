@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var player_field_scene: PackedScene
+@export var opponent_field_scene: PackedScene
 
 @onready var host_button: Button = $host_button
 @onready var join_button: Button = $join_button
@@ -42,6 +43,11 @@ func on_host_button_pressed() -> void:
 	var player_scene = player_field_scene.instantiate()
 	add_child(player_scene)
 
+	# NOTE: we could have connected the opponent field here, but we only want it to show
+	# when the opponent really connects...
+	# hence we'd use the on_peer_connected function
+	#
+
 	pass
 
 func on_join_button_pressed() -> void:
@@ -59,8 +65,19 @@ func on_join_button_pressed() -> void:
 	var player_scene = player_field_scene.instantiate()
 	add_child(player_scene)
 
+	# instantiate the opponent field
+	var opponent_scene = opponent_field_scene.instantiate()
+	add_child(opponent_scene)
+
+	player_scene.client_setup()
 	pass
 
 func on_peer_connected(peer_id) -> void:
 	print("player_joined")
+
+	# instantiate the opponent field
+	var opponent_scene = opponent_field_scene.instantiate()
+	add_child(opponent_scene)
+
+	get_node("player_field").client_setup()
 	pass

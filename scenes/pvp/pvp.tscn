@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://k7ccqgak3kbi" path="res://scripts/cards/pvp/pvp.gd" id="1_76uku"]
 [ext_resource type="PackedScene" uid="uid://c0b7r6onebibk" path="res://scenes/pvp/player_field.tscn" id="2_xvqva"]
+[ext_resource type="PackedScene" uid="uid://dp5vd6c6k5wmc" path="res://scenes/pvp/opponent_field.tscn" id="3_3bet0"]
 
 [node name="pvp" type="Node2D" unique_id=1247466881]
 script = ExtResource("1_76uku")
 player_field_scene = ExtResource("2_xvqva")
+opponent_field_scene = ExtResource("3_3bet0")
 
 [node name="host_button" type="Button" parent="." unique_id=436144681]
 offset_left = 70.0

@@ -21,8 +21,8 @@ func _ready() -> void:
 	# shuffle the deck obviously :)
 	opponent_deck.shuffle()
 
-	for i in range(STARTING_HAND_SIZE):
-		draw_card()
+	# for i in range(STARTING_HAND_SIZE):
+	# 	draw_card()
 
 func draw_card():
 	var card_drawn = opponent_deck[0]

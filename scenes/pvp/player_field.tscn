@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://c0b7r6onebibk"]
 
+[ext_resource type="Script" uid="uid://bko6ixyidoius" path="res://scripts/cards/pvp/game_setup.gd" id="1_a1g6u"]
 [ext_resource type="Script" uid="uid://b56j1qu5w3us8" path="res://scripts/cards/card_manager.gd" id="1_pyjik"]
 [ext_resource type="Script" uid="uid://dfc0gl2gevxj0" path="res://scripts/cards/player_hand.gd" id="2_a1g6u"]
-[ext_resource type="Script" uid="uid://csbnp00lemssd" path="res://scripts/cards/input_manager.gd" id="3_4j1fp"]
-[ext_resource type="Script" uid="uid://bmg0u4irk654g" path="res://scripts/cards/player_deck.gd" id="4_b3haf"]
+[ext_resource type="Script" uid="uid://bdoc1sjgyacbd" path="res://scripts/cards/pvp/pvp_input_manager.gd" id="4_a1g6u"]
 [ext_resource type="Texture2D" uid="uid://88tk0472v5f0" path="res://assets/cardz/back/card_back_black.png" id="5_5gfdc"]
+[ext_resource type="Script" uid="uid://duybbxi2uhj8u" path="res://scripts/cards/pvp/pvp_player_deck.gd" id="5_a1g6u"]
 [ext_resource type="PackedScene" uid="uid://c25aj5eh1yqqn" path="res://scenes/single_player/mode/card_slot.tscn" id="6_op8kk"]
 [ext_resource type="Script" uid="uid://cd28v00fpxgxe" path="res://scripts/cards/legend_slot.gd" id="7_dv05w"]
 [ext_resource type="Script" uid="uid://d243vs4k6w74k" path="res://scripts/cards/magic_slot.gd" id="8_ahclo"]
@@ -15,6 +16,7 @@
 size = Vector2(124, 180)
 
 [node name="player_field" type="Node2D" unique_id=982863726]
+script = ExtResource("1_a1g6u")
 
 [node name="card_manager" type="Node2D" parent="." unique_id=2048351710]
 script = ExtResource("1_pyjik")
@@ -23,11 +25,11 @@ script = ExtResource("1_pyjik")
 script = ExtResource("2_a1g6u")
 
 [node name="input_manager" type="Node2D" parent="." unique_id=2114657889]
-script = ExtResource("3_4j1fp")
+script = ExtResource("4_a1g6u")
 
 [node name="player_deck" type="Node2D" parent="." unique_id=1695912126]
 position = Vector2(150, 890)
-script = ExtResource("4_b3haf")
+script = ExtResource("5_a1g6u")
 
 [node name="Sprite2D" type="Sprite2D" parent="player_deck" unique_id=350483280]
 scale = Vector2(0.25, 0.25)
@@ -58,6 +60,8 @@ fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="deck_timer" type="Timer" parent="player_deck" unique_id=1913202175]
 
 [node name="player_slots" type="Node" parent="." unique_id=1880722706]
 
@@ -109,10 +113,12 @@ script = ExtResource("8_ahclo")
 script = ExtResource("9_pyjik")
 
 [node name="end_turn_button" type="Button" parent="." unique_id=234534948]
+visible = false
 offset_left = 205.0
 offset_top = 566.0
 offset_right = 324.0
 offset_bottom = 642.0
+disabled = true
 text = "end_turn"
 
 [node name="battle_timer" type="Timer" parent="." unique_id=250197820]
