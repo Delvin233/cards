@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://k7ccqgak3kbi" path="res://scripts/cards/pvp/pvp.gd" id="1_76uku"]
 [ext_resource type="PackedScene" uid="uid://c0b7r6onebibk" path="res://scenes/pvp/player_field.tscn" id="2_xvqva"]
 [ext_resource type="PackedScene" uid="uid://dp5vd6c6k5wmc" path="res://scenes/pvp/opponent_field.tscn" id="3_3bet0"]
+[ext_resource type="Script" uid="uid://bdtnfrk4sh78v" path="res://scripts/fps.gd" id="4_3ellf"]
 
 [node name="pvp" type="Node2D" unique_id=1247466881]
 script = ExtResource("1_76uku")
@@ -22,3 +23,15 @@ offset_top = 94.0
 offset_right = 214.0
 offset_bottom = 125.0
 text = "Join"
+
+[node name="fps_hud" type="CanvasLayer" parent="." unique_id=1420724493]
+
+[node name="fps_label" type="RichTextLabel" parent="fps_hud" unique_id=1493280276]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -89.0
+offset_bottom = 40.0
+grow_horizontal = 0
+text = "fps"
+script = ExtResource("4_3ellf")

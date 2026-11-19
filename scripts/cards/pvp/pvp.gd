@@ -7,6 +7,9 @@ extends Node2D
 @onready var join_button: Button = $join_button
 
 const PORT: int = 6767
+# incase you want to play with other, you place your computer's ip address here
+# as usual to connect, errr.... oh damn, this isnt a website... i'd have to research
+# TODO: research how to connect with a different pc
 const SERVER_ADDRESS: String = "localhost"
 
 # create a multiplayer object using the ENet networking library

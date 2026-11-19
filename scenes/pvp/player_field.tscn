@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c0b7r6onebibk"]
 
 [ext_resource type="Script" uid="uid://bko6ixyidoius" path="res://scripts/cards/pvp/game_setup.gd" id="1_a1g6u"]
-[ext_resource type="Script" uid="uid://b56j1qu5w3us8" path="res://scripts/cards/card_manager.gd" id="1_pyjik"]
+[ext_resource type="Script" uid="uid://dm7l6d8p87lm8" path="res://scripts/cards/pvp/pvp_card_manager.gd" id="2_4j1fp"]
 [ext_resource type="Script" uid="uid://dfc0gl2gevxj0" path="res://scripts/cards/player_hand.gd" id="2_a1g6u"]
 [ext_resource type="Script" uid="uid://bdoc1sjgyacbd" path="res://scripts/cards/pvp/pvp_input_manager.gd" id="4_a1g6u"]
 [ext_resource type="Texture2D" uid="uid://88tk0472v5f0" path="res://assets/cardz/back/card_back_black.png" id="5_5gfdc"]
@@ -19,7 +19,7 @@ size = Vector2(124, 180)
 script = ExtResource("1_a1g6u")
 
 [node name="card_manager" type="Node2D" parent="." unique_id=2048351710]
-script = ExtResource("1_pyjik")
+script = ExtResource("2_4j1fp")
 
 [node name="player_hand" type="Node2D" parent="." unique_id=2145822958]
 script = ExtResource("2_a1g6u")
@@ -67,7 +67,7 @@ vertical_alignment = 1
 
 [node name="legend_slots" type="Node" parent="player_slots" unique_id=1110331496]
 
-[node name="card_slot" parent="player_slots/legend_slots" unique_id=1251990209 instance=ExtResource("6_op8kk")]
+[node name="card_slot3" parent="player_slots/legend_slots" unique_id=1251990209 instance=ExtResource("6_op8kk")]
 position = Vector2(960, 572)
 script = ExtResource("7_dv05w")
 
@@ -83,41 +83,41 @@ script = ExtResource("7_dv05w")
 position = Vector2(860, 572)
 script = ExtResource("7_dv05w")
 
-[node name="card_slot3" parent="player_slots/legend_slots" unique_id=1306978656 instance=ExtResource("6_op8kk")]
+[node name="card_slot1" parent="player_slots/legend_slots" unique_id=1306978656 instance=ExtResource("6_op8kk")]
 position = Vector2(760, 572)
 script = ExtResource("7_dv05w")
 
 [node name="magic_slots" type="Node" parent="player_slots" unique_id=510350]
 
-[node name="card_slot6" parent="player_slots" unique_id=731982207 instance=ExtResource("6_op8kk")]
+[node name="card_slot8" parent="player_slots" unique_id=731982207 instance=ExtResource("6_op8kk")]
 position = Vector2(960, 716)
 script = ExtResource("8_ahclo")
 
-[node name="card_slot7" parent="player_slots" unique_id=1123162716 instance=ExtResource("6_op8kk")]
+[node name="card_slot9" parent="player_slots" unique_id=1123162716 instance=ExtResource("6_op8kk")]
 position = Vector2(1060, 716)
 script = ExtResource("8_ahclo")
 
-[node name="card_slot8" parent="player_slots" unique_id=1947223910 instance=ExtResource("6_op8kk")]
+[node name="card_slot10" parent="player_slots" unique_id=1947223910 instance=ExtResource("6_op8kk")]
 position = Vector2(1160, 716)
 script = ExtResource("8_ahclo")
 
-[node name="card_slot9" parent="player_slots" unique_id=410259802 instance=ExtResource("6_op8kk")]
+[node name="card_slot7" parent="player_slots" unique_id=410259802 instance=ExtResource("6_op8kk")]
 position = Vector2(860, 716)
 script = ExtResource("8_ahclo")
 
-[node name="card_slot10" parent="player_slots" unique_id=641887108 instance=ExtResource("6_op8kk")]
+[node name="card_slot6" parent="player_slots" unique_id=641887108 instance=ExtResource("6_op8kk")]
 position = Vector2(760, 716)
 script = ExtResource("8_ahclo")
 
 [node name="battle_manager" type="Node" parent="." unique_id=730906604]
 script = ExtResource("9_pyjik")
 
-[node name="end_turn_button" type="Button" parent="." unique_id=234534948]
+[node name="end_turn_button" type="Button" parent="." unique_id=2035502963]
 visible = false
-offset_left = 205.0
-offset_top = 566.0
-offset_right = 324.0
-offset_bottom = 642.0
+offset_left = 324.0
+offset_top = 638.0
+offset_right = 424.0
+offset_bottom = 703.0
 disabled = true
 text = "end_turn"
 

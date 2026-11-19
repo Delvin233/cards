@@ -44,45 +44,45 @@ vertical_alignment = 1
 
 [node name="legend_slots" type="Node" parent="opponent_slots" unique_id=1166656992]
 
-[node name="opponent_card_slot" parent="opponent_slots/legend_slots" unique_id=1251990209 instance=ExtResource("5_4eh34")]
+[node name="card_slot3" parent="opponent_slots/legend_slots" unique_id=1251990209 instance=ExtResource("5_4eh34")]
 position = Vector2(968, 322)
 script = ExtResource("6_v7dk4")
 
-[node name="opponent_card_slot4" parent="opponent_slots/legend_slots" unique_id=998036973 instance=ExtResource("5_4eh34")]
+[node name="card_slot2" parent="opponent_slots/legend_slots" unique_id=998036973 instance=ExtResource("5_4eh34")]
 position = Vector2(1068, 322)
 script = ExtResource("6_v7dk4")
 
-[node name="opponent_card_slot5" parent="opponent_slots/legend_slots" unique_id=1017646696 instance=ExtResource("5_4eh34")]
+[node name="card_slot1" parent="opponent_slots/legend_slots" unique_id=1017646696 instance=ExtResource("5_4eh34")]
 position = Vector2(1168, 322)
 script = ExtResource("6_v7dk4")
 
-[node name="opponent_card_slot2" parent="opponent_slots/legend_slots" unique_id=1161056468 instance=ExtResource("5_4eh34")]
+[node name="card_slot4" parent="opponent_slots/legend_slots" unique_id=1161056468 instance=ExtResource("5_4eh34")]
 position = Vector2(868, 322)
 script = ExtResource("6_v7dk4")
 
-[node name="opponent_card_slot3" parent="opponent_slots/legend_slots" unique_id=1472622768 instance=ExtResource("5_4eh34")]
+[node name="card_slot5" parent="opponent_slots/legend_slots" unique_id=1472622768 instance=ExtResource("5_4eh34")]
 position = Vector2(768, 322)
 script = ExtResource("6_v7dk4")
 
 [node name="magic_slots" type="Node" parent="opponent_slots" unique_id=514440655]
 
-[node name="opponent_card_slot6" parent="opponent_slots/magic_slots" unique_id=1299398081 instance=ExtResource("5_4eh34")]
+[node name="card_slot8" parent="opponent_slots/magic_slots" unique_id=1299398081 instance=ExtResource("5_4eh34")]
 position = Vector2(968, 178)
 script = ExtResource("7_pit1t")
 
-[node name="opponent_card_slot7" parent="opponent_slots/magic_slots" unique_id=507411838 instance=ExtResource("5_4eh34")]
+[node name="card_slot7" parent="opponent_slots/magic_slots" unique_id=507411838 instance=ExtResource("5_4eh34")]
 position = Vector2(1068, 178)
 script = ExtResource("7_pit1t")
 
-[node name="opponent_card_slot8" parent="opponent_slots/magic_slots" unique_id=1492885975 instance=ExtResource("5_4eh34")]
+[node name="card_slot6" parent="opponent_slots/magic_slots" unique_id=1492885975 instance=ExtResource("5_4eh34")]
 position = Vector2(1168, 178)
 script = ExtResource("7_pit1t")
 
-[node name="opponent_card_slot9" parent="opponent_slots/magic_slots" unique_id=718552978 instance=ExtResource("5_4eh34")]
+[node name="card_slot9" parent="opponent_slots/magic_slots" unique_id=718552978 instance=ExtResource("5_4eh34")]
 position = Vector2(868, 178)
 script = ExtResource("7_pit1t")
 
-[node name="opponent_card_slot10" parent="opponent_slots/magic_slots" unique_id=1391603513 instance=ExtResource("5_4eh34")]
+[node name="card_slot10" parent="opponent_slots/magic_slots" unique_id=1391603513 instance=ExtResource("5_4eh34")]
 position = Vector2(768, 178)
 script = ExtResource("7_pit1t")
 
