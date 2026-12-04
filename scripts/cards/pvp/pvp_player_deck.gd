@@ -121,7 +121,7 @@ func draw_card(card_drawn_name):
 		]
 	var final_path = ""
 	for path in possible_paths:
-		if FileAccess.file_exists(path):
+		if ResourceLoader.exists(path):
 			final_path = path
 			break
 

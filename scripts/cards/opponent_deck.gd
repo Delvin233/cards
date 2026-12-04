@@ -12,7 +12,7 @@ var card_scene = preload("res://scenes/single_player/mode/opponent_card.tscn")
 # this is practically the cards or number of cards we want to instantiate
 # we'd also look at the cards database for the name and fill in the stats
 var opponent_deck: Array = ["joker_red", "joker_black", "spades_A",
-	"hearts_A","joker_black", "spades_A", ]
+	"hearts_A","joker_black", "spades_A", "joker_black", "spades_A","joker_black", "spades_A",]
 # var drawn_card_this_turn: bool = false
 
 # Called when the node enters the scene tree for the first time.
@@ -21,8 +21,8 @@ func _ready() -> void:
 	# shuffle the deck obviously :)
 	opponent_deck.shuffle()
 
-	# for i in range(STARTING_HAND_SIZE):
-	# 	draw_card()
+	for i in range(STARTING_HAND_SIZE):
+		draw_card()
 
 func draw_card():
 	var card_drawn = opponent_deck[0]
@@ -49,7 +49,7 @@ func draw_card():
 		]
 	var final_path = ""
 	for path in possible_paths:
-		if FileAccess.file_exists(path):
+		if ResourceLoader.exists(path):
 			final_path = path
 			break
 

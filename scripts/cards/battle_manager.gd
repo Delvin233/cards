@@ -17,7 +17,7 @@ const CARD_SCALE_IN_SLOT: float = 0.18
 const CARD_MOVE_SPEED: float = 0.2
 const Z_INDEX_BEFORE_ATTACKING:int = 5
 const Z_INDEX_AFTER_ATTACKING:int = 0
-const STARTING_HEALTH: int = 10
+const STARTING_HEALTH: int = 20
 const BATTLE_POS_OFFSET:float = 25.0
 
 var empty_opponent_legend_card_slots: Array = []

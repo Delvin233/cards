@@ -4,9 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://wmh7evxxjv2l" path="res://assets/cardz/joker/joker_red.png" id="1_d81rb"]
 [ext_resource type="Texture2D" uid="uid://88tk0472v5f0" path="res://assets/cardz/back/card_back_black.png" id="2_ktuci"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtmrp"]
-size = Vector2(250, 360)
-
 [sub_resource type="Animation" id="Animation_kg30u"]
 length = 0.001
 tracks/0/type = "value"
@@ -212,6 +209,9 @@ _data = {
 &"card_flip": SubResource("Animation_ktuci")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtmrp"]
+size = Vector2(250, 360)
+
 [node name="card" type="Node2D" unique_id=133958852]
 position = Vector2(150, 890)
 scale = Vector2(0.25, 0.25)
@@ -223,12 +223,6 @@ texture = ExtResource("2_ktuci")
 [node name="card_image" type="Sprite2D" parent="." unique_id=450136098]
 z_index = -1
 texture = ExtResource("1_d81rb")
-
-[node name="Area2D" type="Area2D" parent="." unique_id=1325868396]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2029395457]
-scale = Vector2(2, 2)
-shape = SubResource("RectangleShape2D_gtmrp")
 
 [node name="attack" type="RichTextLabel" parent="." unique_id=175436975]
 modulate = Color(0, 0, 0.55, 1)
@@ -273,3 +267,9 @@ vertical_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=148765073]
 libraries/ = SubResource("AnimationLibrary_kg30u")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1325868396]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2029395457]
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_gtmrp")

@@ -61,9 +61,10 @@ func draw_card():
 		"res://assets/cardz/clubs/" + card_drawn + ".png",
 		"res://assets/cardz/diamonds/" + card_drawn + ".png",
 		]
+	# NOTE: use ResourceLoader.exists() instead of FileAccess else they wont be in export
 	var final_path = ""
 	for path in possible_paths:
-		if FileAccess.file_exists(path):
+		if ResourceLoader.exists(path):
 			final_path = path
 			break
 
