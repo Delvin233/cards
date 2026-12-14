@@ -12,7 +12,7 @@ var center_screen_x: float
 # TODO: Do well to remove the debug print statements
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	center_screen_x = get_viewport().size.x / 2
+	center_screen_x = get_viewport().get_visible_rect().size.x / 2
 	pass # Replace with function body.
 
 func add_card_to_hand(card, speed: float):

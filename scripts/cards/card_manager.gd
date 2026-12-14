@@ -35,6 +35,7 @@ func _process(_delta: float) -> void:
 			)
 	pass
 
+# NOTE: Moved ot an input manager  script.. left here for legace referencing
 # func _input(event: InputEvent) -> void:
 # 	if event is InputEventMouseButton and event.button_index ==  MOUSE_BUTTON_LEFT:
 # 		if event.is_pressed():
