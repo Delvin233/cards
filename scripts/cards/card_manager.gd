@@ -7,7 +7,7 @@ extends Node2D
 const CARD_COLLISION_MASK: int = 1
 const CARD_COLLISION_MASK_SLOT: int = 2
 const DEFAULT_CARD_MOVEMENT_SPEED: float = 0.1
-const CARD_SCALE_BIGGER:float = 0.4
+const CARD_SCALE_BIGGER:float = 0.28
 const CARD_SCALE_SMALLER: float = 0.25
 const CARD_SCALE_IN_SLOT: float = 0.18
 
