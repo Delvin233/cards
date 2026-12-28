@@ -3,6 +3,15 @@
 [ext_resource type="Script" uid="uid://clsfjjdtn45rx" path="res://scripts/cards/card.gd" id="1_6u4wf"]
 [ext_resource type="Texture2D" uid="uid://wmh7evxxjv2l" path="res://assets/cardz/joker/joker_red.png" id="1_d81rb"]
 [ext_resource type="Texture2D" uid="uid://88tk0472v5f0" path="res://assets/cardz/back/card_back_black.png" id="2_ktuci"]
+[ext_resource type="Shader" uid="uid://bkx8wrac7ng6" path="res://scripts/shaders/2d_perspective.gdshader" id="4_j1m64"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j1m64"]
+shader = ExtResource("4_j1m64")
+shader_parameter/fov = 90.0
+shader_parameter/cull_back = true
+shader_parameter/y_rot = 0.0
+shader_parameter/x_rot = 0.0
+shader_parameter/inset = 0.0
 
 [sub_resource type="Animation" id="Animation_kg30u"]
 length = 0.001
@@ -222,6 +231,7 @@ texture = ExtResource("2_ktuci")
 
 [node name="card_image" type="Sprite2D" parent="." unique_id=450136098]
 z_index = -1
+material = SubResource("ShaderMaterial_j1m64")
 texture = ExtResource("1_d81rb")
 
 [node name="attack" type="RichTextLabel" parent="." unique_id=175436975]

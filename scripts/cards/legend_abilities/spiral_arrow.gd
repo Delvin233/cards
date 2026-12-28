@@ -49,5 +49,5 @@ func trigger_magic_or_ability(battle_manager_reference: Node,
 	pass
 
 func end_turn_reset() -> void:
-	print("turn ended for spiral arrow ability")
+	# print("turn ended for spiral arrow ability")
 	pass
