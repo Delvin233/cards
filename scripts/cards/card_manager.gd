@@ -13,6 +13,7 @@ const CARD_SCALE_SMALLER: float = 0.25
 const CARD_SCALE_IN_SLOT: float = 0.18
 # const ANGLE_X_MAX: float = 2.2
 # const ANGLE_Y_MAX: float = 2.2
+const MAX_OFFSET_SHADOW: float = 50.0
 
 var card_being_dragged: Node2D
 var screen_size: Vector2
@@ -91,24 +92,21 @@ func on_hovered_over_card(card):
 
 	if !is_hovering_over_card:
 		is_hovering_over_card = true
-		# highlight_card(card, true)
+		highlight_card(card, true)
 		# d2_perspective(card)
-		punchy_effect(card, true)
 
 	pass
 
 func on_hovered_off_card(card: Node2D):
 	if !card.defeated:
 		if !card.slot_where_card_is and !card_being_dragged:
-			# highlight_card(card, false)
-			punchy_effect(card, false)
+			highlight_card(card, false)
 
 			var new_card_hovered = raycast_check_for_card()
 
 			# handling stacking
 			if new_card_hovered:
-				# highlight_card(new_card_hovered, true)
-				punchy_effect(new_card_hovered,true)
+				highlight_card(new_card_hovered, true)
 			else:
 				is_hovering_over_card = false
 	pass
@@ -139,11 +137,30 @@ func highlight_card(card, hovered: bool) -> void:
 		return
 
 	if hovered == true:
-		card.scale = Vector2(CARD_SCALE_BIGGER, CARD_SCALE_BIGGER)
+		# card.scale = Vector2(CARD_SCALE_BIGGER, CARD_SCALE_BIGGER)
 		card.z_index = 2
+
+	# Punchy effect on
+		var tween_scale = get_tree().create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC)
+		tween_scale.tween_property(
+			card,
+			"scale",
+			Vector2(CARD_SCALE_BIGGER,CARD_SCALE_BIGGER),
+			0.55
+			)
+
 	else:
 		card.scale = Vector2(CARD_SCALE_SMALLER, CARD_SCALE_SMALLER)
 		card.z_index = 1
+
+		# Punchy effect off
+		var tween_scale = get_tree().create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC)
+		tween_scale.tween_property(
+			card,
+			"scale",
+			Vector2(CARD_SCALE_SMALLER,CARD_SCALE_SMALLER),
+			0.55
+			)
 	pass
 
 # func on_gui_input(event: InputEvent, card: Node2D) -> void:
@@ -244,6 +261,17 @@ func card_clicked(card: Node2D) -> void:
 	else:
 		start_drag(card)
 	pass
+
+# func card_shadow_effect(card: Node2D) -> void:
+# 	var center: Vector2 = get_viewport_rect().size/ 2.0
+# 	var distance = global_position.x - center.x
+
+# 	card.get_node("card_shadow").position.x = lerp(
+# 		0.0,
+# 		-sign(distance) * MAX_OFFSET_SHADOW,
+# 		abs(distance/center.x)
+# 		)
+# 	pass
 
 func select_card_for_attack(card) -> void:
 	if selected_legend:
