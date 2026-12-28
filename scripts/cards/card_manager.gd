@@ -1,6 +1,5 @@
 extends Node2D
 
-
 @onready var player_hand: Node2D = $"../player_hand"
 @onready var input_manager: Node2D = $"../input_manager"
 @onready var battle_manager: Node = $"../battle_manager"
@@ -13,7 +12,7 @@ const CARD_SCALE_SMALLER: float = 0.25
 const CARD_SCALE_IN_SLOT: float = 0.18
 # const ANGLE_X_MAX: float = 2.2
 # const ANGLE_Y_MAX: float = 2.2
-const MAX_OFFSET_SHADOW: float = 50.0
+const MAX_OFFSET_SHADOW: float = 100.0
 
 var card_being_dragged: Node2D
 var screen_size: Vector2
@@ -37,6 +36,7 @@ func _process(_delta: float) -> void:
 			clamp(mouse_pos.x,0,screen_size.x),
 			clamp(mouse_pos.y,0,screen_size.y)
 			)
+		card_shadow_effect(card_being_dragged, _delta)
 	pass
 
 # NOTE: Moved ot an input manager  script.. left here for legace referencing
@@ -185,10 +185,13 @@ func highlight_card(card, hovered: bool) -> void:
 func start_drag(card):
 	card_being_dragged = card
 	card.scale = Vector2(0.28, 0.28)
+
+	# Card shadows during dragging
+	card.get_node("card_shadow").visible = true
 	pass
 
 func end_drag():
-	card_being_dragged.scale = Vector2(0.25, 0.25)
+	# card_being_dragged.scale = Vector2(0.25, 0.25)
 
 	# check for a card slot
 	var card_slot_found = raycast_check_for_card_slot()
@@ -229,6 +232,7 @@ func end_drag():
 			card_being_dragged = null
 			return
 	player_hand.add_card_to_hand(card_being_dragged, DEFAULT_CARD_MOVEMENT_SPEED)
+	card_being_dragged.get_node("card_shadow").visible = false
 	card_being_dragged = null
 	pass
 
@@ -262,16 +266,16 @@ func card_clicked(card: Node2D) -> void:
 		start_drag(card)
 	pass
 
-# func card_shadow_effect(card: Node2D) -> void:
-# 	var center: Vector2 = get_viewport_rect().size/ 2.0
-# 	var distance = global_position.x - center.x
+func card_shadow_effect(card: Node2D, _delta: float) -> void:
+	var center: Vector2 = get_viewport_rect().size/ 2.0
+	var distance: float = card.global_position.x - center.x
 
-# 	card.get_node("card_shadow").position.x = lerp(
-# 		0.0,
-# 		-sign(distance) * MAX_OFFSET_SHADOW,
-# 		abs(distance/center.x)
-# 		)
-# 	pass
+	card.get_node("card_shadow").position.x = lerp(
+		0.0,
+		-sign(distance) * MAX_OFFSET_SHADOW,
+		abs(distance/center.x)
+		)
+	pass
 
 func select_card_for_attack(card) -> void:
 	if selected_legend:
