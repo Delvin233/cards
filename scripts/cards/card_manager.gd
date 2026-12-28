@@ -150,7 +150,7 @@ func highlight_card(card, hovered: bool) -> void:
 			)
 
 	else:
-		card.scale = Vector2(CARD_SCALE_SMALLER, CARD_SCALE_SMALLER)
+		# card.scale = Vector2(CARD_SCALE_SMALLER, CARD_SCALE_SMALLER)
 		card.z_index = 1
 
 		# Punchy effect off
@@ -207,6 +207,8 @@ func end_drag():
 			card_being_dragged.slot_where_card_is = card_slot_found
 			card_being_dragged.z_index = -1
 			is_hovering_over_card = false
+
+			card_being_dragged.get_node("card_shadow").visible = false
 
 			player_hand.remove_card_from_hand(card_being_dragged)
 			card_being_dragged.position = card_slot_found.position

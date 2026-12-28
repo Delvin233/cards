@@ -315,6 +315,8 @@ func destroy_card(card: Node2D, card_owner: String) -> void:
 		if card in player_cards_on_battlefield:
 			player_cards_on_battlefield.erase(card)
 		card.slot_where_card_is.get_node("Area2D/CollisionShape2D").disabled = false
+
+		card.get_node("card_shadow").visible = false
 	else:
 		new_pos = opponent_discard_pile.position
 		if card in opponent_cards_on_battle_field:
